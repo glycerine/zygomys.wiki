@@ -15,6 +15,7 @@ The following are different kinds of literal syntax for these atoms.
 3 ; an int
 -21 ; a negative int
 0x41 ; int in hexadecimal
+0o755 ; int in octal
 0b1110 ; int in binary
 4.1 ; a float
 -2.3 ; a negative float
