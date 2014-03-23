@@ -1,4 +1,6 @@
-GLISP is a dialect of LISP designed as an embedded extension language for Go. It is implemented in pure Go as a bytecode interpreter.
+GLISP is a dialect of LISP designed as an embedded extension language for Go.
+It is implemented in pure Go as a bytecode interpreter. As a result, the
+interpreter can be compiled or cross-compiled for any platform Go runs on.
 
 # The Language
 
@@ -6,7 +8,8 @@ GLISP is a dialect of LISP designed as an embedded extension language for Go. It
 
 ### Atoms
 
-GLISP has six types of Atoms: ints, floats, strings, chars, bools, and symbols. The following are different kinds of literal syntax for these atoms.
+GLISP has six types of Atoms: ints, floats, strings, chars, bools, and symbols.
+The following are different kinds of literal syntax for these atoms.
 
 ```clojure
 3 ; an int
@@ -24,11 +27,14 @@ true ; the "true" boolean
 false ; the "false" boolean
 ```
 
-Note that semicolons are used for single-line comments. The syntax for symbols is quite flexible. Any non-whitespace character other than `'` or `#` can be used in a symbol.
+Note that semicolons are used for single-line comments. The syntax for symbols
+is quite flexible. Any non-whitespace character other than `'` or `#` can be
+used in a symbol.
 
 ### Lists
 
-Lists are just cons-cell lists like in other LISP dialects and are delimited by parentheses
+Lists are just cons-cell lists like in other LISP dialects and are delimited
+by parentheses
 
 ```clojure
 (a-function arg1 arg2
