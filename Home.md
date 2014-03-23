@@ -42,6 +42,13 @@ by parentheses
     (another-function arg1 arg2))
 ```
 
+You can also just describe plain pairs (cons-cells in which the tail is not
+necessarily a list) using the dotted syntax.
+
+```clojure
+(a . b)
+```
+
 ### Arrays
 
 Arrays correspond to Go slices and are delimited by square braces.
