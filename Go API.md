@@ -1,0 +1,133 @@
+## Running GLISP in Go
+
+An instance of the GLISP interpreter is represented by a `Glisp` struct.
+You can create one using the `NewGlisp` function.
+
+```go
+env := glisp.NewGlisp()
+```
+
+To add code to the environment, you will need to call any of the three
+load methods on the environment, which will compile GLISP code into VM
+instructions and add the instructions to the environment. The methods are
+named LoadString, LoadFile, and LoadStream. They will take as arguments a Go
+string, a file pointer, or an `io.RuneReader`, respectively.
+If there is a syntax error, an error will be returned by the load function.
+You will probably want to print or otherwise display this error message, since
+it will tell you which line the error occurred.
+
+```go
+err := env.LoadString("(+ 3 2)")
+```
+
+Once you have loaded in the code you want, you can run the code by calling
+the `Run` method on the environment. This will run the code and return the
+top of the stack at the end or an error.
+
+```go
+expr, err := env.Run()
+```
+
+## Recovering from Errors
+
+If an error occurs, you must do some cleanup before more code can be loaded
+and run. If you want to get a stack trace of what went wrong, call the
+`GetStackTrace` method, and you will receive the stack trace as a string.
+
+Unfortunately, line-level runtime error information is not available.
+However, since most of the language uses functions, it should not be difficult
+to trace down your bug by inspecting the functions in the stack trace.
+
+To reset the environment to a sane state, just call the `Clear` method.
+Once you have called `Clear`, you can proceed to load and run more code.
+
+## GLISP Types
+
+The different types of LISP values are represented by the `Sexp` interface.
+Most of the subtypes correspond to regular Go values.
+
+ * SexpInt - int
+ * SexpFloat - float
+ * SexpChar - rune
+ * SexpBool - bool
+ * SexpStr - string
+ * SexpArray - slice
+
+The three which are special are `SexpSymbol`, `SexpPair`, and `SexpFunction`.
+
+A GLISP symbol contains a name and a number. Two symbols created with the same
+name in the same environment are guaranteed to have the same number.
+In Go, symbols must be created using the `MakeSymbol` method of the `Glisp` struct.
+
+```go
+sym1 := env.MakeSymbol("foo")
+sym2 := env.MakeSymbol("foo")
+sym1.Name() == sym2.Name() // should be true
+sym1.Number() == sym2.Number() // should be true
+```
+
+Pairs are represented in Go by a struct containing a head and tail expression.
+You can create a pair using the `Cons` function and access their head and tail
+using the `Head` and `Tail` methods.
+
+```go
+pair := glisp.Cons(SexpInt(1), SexpInt(2))
+pair.Head() == SexpInt(1)
+pair.Tail() == SexpInt(2)
+```
+
+If you want a list, you can create one from a slice using the `MakeList`
+function.
+
+```go
+list := glisp.MakeList([]Sexp{SexpInt(1), SexpInt(2), SexpInt(3)})
+list.Head() // should be 1
+list.Tail() // should be (2 3)
+```
+
+You can convert a list back into a slice using the ListToArray function.
+This will return an error if the expression passed in is not really a list.
+
+```go
+arr, err := glisp.ListToArray(list)
+```
+
+The `SexpFunction` type is an opaque struct. The one thing you can do with
+it in Go is apply it to some other expressions.
+
+```go
+expr, err := glisp.Apply(fun, []Sexp{SexpInt(1)})
+// equivalent to (apply fun [1]) in lisp
+```
+
+The Apply function returns the result of the function or an error if something
+went wrong.
+
+One last type is the `SexpSentinel` type. You should only ever use the
+`SexpNull` constant for this type. It represents the null value.
+
+## Adding Go Functions
+
+You can write functions in Go to be called by LISP code. Your function must
+have a signature like the following.
+
+```go
+func Function(env *glisp.Glisp, name string, args []glisp.Sexp) (glisp.Sexp, error) {
+    // ...
+}
+```
+
+The first argument is the interpreter environment, the second argument is the
+name by which the function was called, and the third argument is the arguments
+passed into the function by the LISP code.
+
+The function should return the result LISP expression and nil if everything
+went alright. If something goes wrong, the function should return `SexpNull`
+and an error object.
+
+Once you've defined your function, you can add it into an environment using
+the `AddFunction` method.
+
+```go
+env.AddFunction(Function)
+```
