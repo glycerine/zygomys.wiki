@@ -212,15 +212,18 @@ The following builtin functions are provided by the language runtime.
 
 ### Type Introspection
 
- * `zero?`
- * `null?`
+ * `zero?` (returns true only for 0, 0.0, and null character)
+ * `null?` (returns true only for ())
+ * `empty?` (returns true only for (), [], and {})
  * `list?`
  * `array?`
  * `number?` (int, char, or float)
  * `int?`
  * `float?`
  * `char?`
+ * `string?`
  * `symbol?`
+ * `hash?`
 
 ### Printing
 
