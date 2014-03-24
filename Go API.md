@@ -53,7 +53,7 @@ Most of the subtypes correspond to regular Go values.
  * SexpStr - string
  * SexpArray - slice
 
-The three which are special are `SexpSymbol`, `SexpPair`, and `SexpFunction`.
+The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFunction`.
 
 A GLISP symbol contains a name and a number. Two symbols created with the same
 name in the same environment are guaranteed to have the same number.
@@ -91,6 +91,16 @@ This will return an error if the expression passed in is not really a list.
 ```go
 arr, err := glisp.ListToArray(list)
 ```
+
+The `SexpHash` type is a Go map, but it would be to difficult to actually access the keys using the normal Go syntax. The suggested way is to use the functions `HashGet`, `HashGetDefault`, `HashSet`, and `HashDelete`. The `HashGet` and `HashGetDefault` functions retrieve a value from the hash given a key. If the key is not found, `HashGet` returns an error, whereas `HashGetDefault` returns the default value given as the third argument. The `HashSet` and `HashDelete` functions correspond to the `hset!` and `hdel!` LISP functions.
+
+```go
+var hash SexpHash
+err := HashSet(hash, SexpStr("foo"), SexpInt(3))
+expr, err := HashGet(hash, SexpStr("foo"))
+expr, err := HashGetDefault(hash, SexpStr("bar"))
+err := HashDel(hash, SexpStr("foo"))
+``` 
 
 The `SexpFunction` type is an opaque struct. The one thing you can do with
 it in Go is apply it to some other expressions.
