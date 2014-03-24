@@ -98,7 +98,7 @@ The `SexpHash` type is a Go map, but it would be to difficult to actually access
 var hash SexpHash
 err := HashSet(hash, SexpStr("foo"), SexpInt(3))
 expr, err := HashGet(hash, SexpStr("foo"))
-expr, err := HashGetDefault(hash, SexpStr("bar"))
+expr, err := HashGetDefault(hash, SexpStr("bar"), SexpInt(0))
 err := HashDel(hash, SexpStr("foo"))
 ``` 
 
