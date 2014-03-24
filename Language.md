@@ -51,6 +51,17 @@ Arrays correspond to Go slices and are delimited by square braces.
 [1 2 3 4]
 ```
 
+### Hashes
+
+GLISP has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
+
+```clojure
+{'a 3
+ 'b 2}
+```
+
+The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, or symbols.
+
 ### Quoting
 
 The quote symbol `'` indicates that the following expression should be
@@ -255,6 +266,25 @@ arrays.
 
 The `sget` function is similar to the `aget` function, except it operates on
 characters of a string instead of elements of a list.
+
+### Hashmap functions
+
+The `hget` function retrieves a value from the hashmap by key.
+
+```
+(def h {'a 2 'b 3})
+(hget h 'a) ; => 2
+```
+
+You can give the `hget` function a third argument, which is the default value that will be returned if the key is not found. If no default is given and the key is not found, a runtime error will occur.
+
+```
+(hget {'a 3} 'b 0) ; => 0
+```
+
+The `hset!` function works similar to `aset!` but using a key instead of an index.
+
+The `hdel!` function takes a hash and a key and deletes the given key from the hash.
 
 ### Generic Container Operations
 
