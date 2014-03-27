@@ -287,7 +287,17 @@ You can give the `hget` function a third argument, which is the default value th
 
 The `hset!` function works similar to `aset!` but using a key instead of an index.
 
+```
+(def h {'a 3})
+(hset! h 'a 2) ; h is now {'a 2}
+```
+
 The `hdel!` function takes a hash and a key and deletes the given key from the hash.
+
+```
+(def h {'a 3 'b 2})
+(hdel! h 'a) ; h is now {'b 2}
+```
 
 ### Generic Container Operations
 
