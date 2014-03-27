@@ -141,3 +141,11 @@ the `AddFunction` method.
 ```go
 env.AddFunction(Function)
 ```
+
+## Defining your own types
+
+You can define your own type to be used in GLISP by creating a type
+implementing the glisp.Sexp interface. The only method in this interface is
+`SexpString`, which should return a string representing the given type.
+You must provide your own functions for dealing with these types, as none of
+the builtin functions will be able to deal with user-created types.
