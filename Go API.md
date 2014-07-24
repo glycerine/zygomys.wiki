@@ -142,6 +142,15 @@ the `AddFunction` method.
 env.AddFunction(Function)
 ```
 
+## Adding Global Variables
+
+Sexp objects can be bound to names in the global scope of the environment by calling the `AddGlobal` method.
+
+```go
+// bind "bar" to variable foo in global scope
+env.AddGlobal("foo", SexpStr("bar"))
+```
+
 ## Defining your own types
 
 You can define your own type to be used in GLISP by creating a type
