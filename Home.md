@@ -68,15 +68,17 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 * clojure like threading (but the colon: is on the opposite side) for nested field selection
 
 ```clojure
-(defmap ranch)
-(def hogwild (ranch cowboy:"Harry" cowgirl:"Hermonie"))
-(defmap bunkhouse)
-(hset! hogwild bunk1:(bunkhouse bed1:"Luciuos" bed2: "Dumbledore"))
-(defmap closet)
-(hset! (:bunk1 hogwild) closet1:(closet broom:"Nimbuz2"))
-(assert (== (-> hogwild bunk1: closet1: broom:) "Nimbuz2"))
-(assert (== (-> hogwild bunk1:closet1:broom:) "Nimbuz2"))
-
+> (defmap ranch)
+> (def hogwild (ranch cowboy:"Harry" cowgirl:"Hermonie"))
+> (defmap bunkhouse)
+> (hset! hogwild bunk1:(bunkhouse bed1:"Luciuos" bed2: "Dumbledore"))
+> (defmap closet)
+> (hset! (:bunk1 hogwild) closet1:(closet broom:"Nimbuz2"))
+> (assert (== (-> hogwild bunk1: closet1: broom:) "Nimbuz2"))
+> (assert (== (-> hogwild bunk1:closet1:broom:) "Nimbuz2"))
+> hogwild
+ (ranch cowboy:"Harry" cowgirl:"Hermonie" bunk1: (bunkhouse bed1:"Luciuos" bed2:"Dumbledore" closet1: (closet broom:"Nimbuz2")))
+> 
 ```
 
  * `==` instead of `=` for equality checking.
