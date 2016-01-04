@@ -95,3 +95,6 @@ Like scheme, in a function call, we evaluate the (1st) position just like all th
 in hex: 20
 >
 ```
+
+(reference)[http://c2.com/cgi/wiki?SingleNamespaceLisp]
+
