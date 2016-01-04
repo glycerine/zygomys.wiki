@@ -10,7 +10,7 @@ application, creating an interactive command-line for your application.
 
 ### Differences from traditional LISP syntax
 
-1. ^ replaces `
+ 1. ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
 caret ^ instead of the backtick `. This allows
@@ -29,7 +29,7 @@ Write this instead:
     ^(source (sym2str (quote ~sympath))))
 ```
 
-2. Raw string literals using a pair of `backticks`
+ 1. Raw string literals using a pair of `backticks`
 
 Just as in Go, you may submit strings like this:
 
@@ -42,7 +42,7 @@ Just as in Go, you may submit strings like this:
 >
 ~~~
 
-3. `defmap` to create records.
+ 1. `defmap` to create records.
 
 The defmap macro defines a new record type that is a hash table with a new name. Field definition order is always preserved upon display.
 
@@ -52,7 +52,7 @@ The defmap macro defines a new record type that is a hash table with a new name.
 
 ```
 
-4. clojure like field access with the ':' colon operator
+ 1. clojure like field access with the ':' colon operator
 
 Instead of writing `(hget acre100 :friend)', instead there is the briefer `(:friend acre100)`
 
