@@ -65,7 +65,7 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 >
 ```
 
-* clojure like threading (but the colon: is on the opposite side) for nested field selection
+* clojure like threading with (-> hash field: field2: ...) for picking out nested fields. Note a difference from clojure however: the colon is always on the trailing (right) side of the symbol. Note that a space after the -> operator is required.
 
 ```clojure
 > (defmap ranch)
