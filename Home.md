@@ -29,7 +29,7 @@ Do this instead:
     ^(source (sym2str (quote ~sympath)))) ; way better!
 ```
 
- * Raw string literals using a pair of `backticks`
+ * Raw string literals using a pair of backticks
 
 Just as in Go, you may submit strings like this:
 
