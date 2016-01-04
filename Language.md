@@ -213,8 +213,8 @@ The following builtin functions are provided by the language runtime.
  * `>`
  * `<=`
  * `>=`
- * `=`
- * `not=`
+ * `=` or `==`
+ * `not=` or `!=`
 
 ### Type Introspection
 
