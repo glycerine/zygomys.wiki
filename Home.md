@@ -10,26 +10,26 @@ application, creating an interactive command-line for your application.
 
 ### Differences from traditional LISP syntax
 
- 1. ^ replaces `
+ * ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
-caret ^ instead of the backtick `. This allows
-the use of the backtick ` to delimit verbatim, newline and
+caret ^ instead of the backtick ``. This allows
+the use of the backtick `` to delimit verbatim, newline and
 double quote containing strings, just as in Go.
 
 So instead of this:
 ```clojure
 (defmac require [sympath]
-    `(source (sym2str (quote ~sympath))))
+    `(source (sym2str (quote ~sympath)))) ; not supported
 ```
 
-Write this instead:
+Do this instead:
 ```clojure
 (defmac require [sympath]
-    ^(source (sym2str (quote ~sympath))))
+    ^(source (sym2str (quote ~sympath)))) ; way better!
 ```
 
- 1. Raw string literals using a pair of `backticks`
+ * Raw string literals using a pair of `backticks`
 
 Just as in Go, you may submit strings like this:
 
@@ -42,7 +42,7 @@ Just as in Go, you may submit strings like this:
 >
 ~~~
 
- 1. `defmap` to create records.
+ * `defmap` to create records.
 
 The defmap macro defines a new record type that is a hash table with a new name. Field definition order is always preserved upon display.
 
@@ -52,7 +52,7 @@ The defmap macro defines a new record type that is a hash table with a new name.
 
 ```
 
- 1. clojure like field access with the ':' colon operator
+ * clojure like field access with the ':' colon operator
 
 Instead of writing `(hget acre100 :friend)', instead there is the briefer `(:friend acre100)`
 
