@@ -47,9 +47,11 @@ Just as in Go, you may submit strings like this:
 The defmap macro defines a new record type that is a hash table with a new name. Field definition order is always preserved upon display.
 
 ```clojure
-(defmap ranch)
-(def lazy8 (ranch cowboy:"Jim" cowgirl:"Jane"))
-
+> (defmap ranch)
+> (def lazy8 (ranch cowboy:"Jim" cowgirl:"Jane"))
+> lazy8
+(ranch cowboy:"Jim" cowgirl:"Jane")
+>
 ```
 
  * clojure like field access with the ':' colon operator
@@ -57,8 +59,15 @@ The defmap macro defines a new record type that is a hash table with a new name.
 Instead of writing `(hget acre100 :friend)', instead there is the briefer `(:friend acre100)`
 
 ```clojure
-(defmap wood)
-(def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
-(assert (== (:friend acre100) "Eeyore"))
+> (defmap wood)
+> (def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
+> (assert (== (:friend acre100) "Eeyore"))
+>
 ```
+
+ * `==` instead of `=` for equality checking.
+
+Notice this in the repl snippet above. Its just less confusing to eyes accustomed to more common Go, C, etc. And we may wish to use '=' later for useful purposes.
+
+
 
