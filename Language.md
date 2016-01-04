@@ -316,6 +316,38 @@ The `hdel!` function takes a hash and a key and deletes the given key from the h
 (hdel! h 'a) ; h is now {'b 2}
 ```
 
+### Record definition
+
+The `(defmap)` macro creates a named record type. The underlying hashmap can be accessed with the same tools as above. The ':' and '->' operators can also be deployed.
+
+```
+> (defmap castle)
+> (defmap tower)
+> (def disney (castle name:"Cinderella" attraction: (tower rooms:4 view:"spectacular")))
+> disney
+ (castle name:"Cinderella" attraction: (tower rooms:4 view:"spectacular"))
+> 
+> (-> disney attraction: rooms:)
+4
+> (-> disney attraction: view:)
+"spectacular"
+> (-> disney name:)
+"Cinderella"
+> (:name disney)
+"Cinderella"
+> (:attraction disney)
+ (tower rooms:4 view:"spectacular")
+> (:rooms (:attraction disney))
+4
+> 
+> (hset! (:attraction disney) rooms: 34)
+> (:attraction disney)
+ (tower rooms:34 view:"spectacular")
+> disney
+ (castle name:"Cinderella" attraction: (tower rooms:34 view:"spectacular"))
+> 
+```
+
 ### Generic Container Operations
 
 The `append` function can append an expression to the end of an array or
