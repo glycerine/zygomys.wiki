@@ -13,8 +13,8 @@ application, creating an interactive command-line for your application.
  * ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
-caret ^ instead of the backtick ``. This allows
-the use of the backtick `` to delimit verbatim, newline and
+caret ^ instead of the backtick. This allows
+the convenient use of the backtick to delimit verbatim, newline and
 double quote containing strings, just as in Go.
 
 So instead of this:
