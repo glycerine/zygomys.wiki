@@ -21,6 +21,7 @@ asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
 `a raw string literal` ; a string, can contain newlines or '"' without \ escaping
+hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and no leading ' is required.
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols

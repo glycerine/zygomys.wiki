@@ -8,7 +8,7 @@ interpreter can be compiled or cross-compiled for any platform Go runs on.
 The glisp library REPL can easily be embedded as a library in your Go
 application, creating an interactive command-line for your application.
 
-### Difference from traditional LISP syntax
+### Differences from traditional LISP syntax
 
 1. ^ replaces `
 
