@@ -20,6 +20,7 @@ The following are different kinds of literal syntax for these atoms.
 asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
+`a raw string literal` ; a string, can contain newlines or '"' without \ escaping
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
@@ -213,7 +214,7 @@ The following builtin functions are provided by the language runtime.
  * `>`
  * `<=`
  * `>=`
- * `=` or `==`
+ * `==` (equality check)
  * `not=` or `!=`
 
 ### Type Introspection
