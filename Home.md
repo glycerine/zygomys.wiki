@@ -29,7 +29,7 @@ Write this instead:
     ^(source (sym2str (quote ~sympath))))
 ```
 
-2. Raw string literals using a pair of `backticks`
+1. Raw string literals using a pair of `backticks`
 
 Just as in Go, you may submit strings like this:
 
@@ -41,3 +41,24 @@ Just as in Go, you may submit strings like this:
 "hello\n readable\n\ "quotes\""
 >
 ~~~
+
+1. `defmap` to create records.
+
+The defmap macro defines a new record type that is a hash table with a new name. Field definition order is always preserved upon display.
+
+```clojure
+(defmap ranch)
+(def lazy8 (ranch cowboy:"Jim" cowgirl:"Jane"))
+
+```
+
+1. clojure like field access with the ':' colon operator
+
+Instead of writing `(hget acre100 :friend)', instead there is the briefer `(:friend acre100)`
+
+```clojure
+(defmap wood)
+(def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
+(assert (== (:friend acre100) "Eeyore"))
+```
+
