@@ -96,5 +96,5 @@ in hex: 20
 >
 ```
 
-(reference)[http://c2.com/cgi/wiki?SingleNamespaceLisp]
+[reference](http://c2.com/cgi/wiki?SingleNamespaceLisp)
 
