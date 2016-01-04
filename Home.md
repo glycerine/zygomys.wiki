@@ -56,7 +56,7 @@ The defmap macro defines a new record type that is a hash table with a new name.
 
  * clojure like field access with the ':' colon operator
 
-Instead of writing `(hget acre100 :friend)', instead there is the briefer `(:friend acre100)`
+Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:friend acre100)`
 
 ```clojure
 > (defmap wood)
