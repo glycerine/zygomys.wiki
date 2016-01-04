@@ -142,6 +142,8 @@ the `AddFunction` method.
 env.AddFunction(Function)
 ```
 
+See the interpreter/time.go file for an example.
+
 ## Adding Global Variables
 
 Sexp objects can be bound to names in the global scope of the environment by calling the `AddGlobal` method.
