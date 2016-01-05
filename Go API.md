@@ -1,10 +1,10 @@
 ## Running GoDiesel in Go
 
 An instance of the GoDiesel interpreter is represented by a `Gdsl` struct.
-You can create one using the `NewGdsl` function.
+You can create one using the `NewGlisp` function.
 
 ```go
-env := gdsl.NewGdsl()
+env := gdsl.NewGlisp()
 ```
 
 To add code to the environment, you will need to call any of the three
