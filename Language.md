@@ -2,7 +2,7 @@
 
 ### Atoms
 
-GLISP has six types of Atoms: ints, floats, strings, chars, bools, and symbols.
+GODIESEL has six types of Atoms: ints, floats, strings, chars, bools, and symbols.
 The following are different kinds of literal syntax for these atoms.
 
 ```clojure
@@ -55,7 +55,7 @@ Arrays correspond to Go slices and are delimited by square braces.
 
 ### Hashes
 
-GLISP has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
+GODIESEL has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
 
 ```clojure
 {'a 3
@@ -76,7 +76,7 @@ interpreted literally. This is useful for declaring symbols and lists.
 
 ## Functions
 
-An anonymous function can be declared in GLISP like so
+An anonymous function can be declared in GODIESEL like so
 
 ```clojure
 (fn [a b] (+ a b))
@@ -140,7 +140,7 @@ This works exactly the same with anonymous functions
 
 ## Conditionals
 
-GLISP has only a single conditional statement, `cond`.
+GODIESEL has only a single conditional statement, `cond`.
 The syntax is as follows.
 
 ```clojure
@@ -159,7 +159,7 @@ only required portion of this statement. The way to think of this is that the
 first condition/expression pair is an `if` statement, the second is an
 `else if` statement, and the default is the `else` statement.
 
-GLISP also provides the short-circuit boolean operators `and` and `or`.
+GODIESEL also provides the short-circuit boolean operators `and` and `or`.
 The `and` expression will return the first "falsy" sub-expression or, if all
 sub-expressions are "truthy", the last sub-expression is returned. The `or`
 expression is the opposite, returning the first "truthy" expression or the
@@ -274,7 +274,7 @@ The `aset!` function modifies the value in the array at the given index
 ; arr should now be [0 3 2]
 ```
 
-So yes, arrays are mutable in GLISP.
+Arrays are mutable in GODIESEL.
 
 ### List Functions
 
