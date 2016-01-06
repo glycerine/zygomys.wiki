@@ -2,7 +2,12 @@
 
 ### Atoms
 
-GoDiesel has six types of Atoms: ints, floats, strings, chars, bools, and symbols.
+GoDiesel has seven types of Atoms: ints, floats, strings, chars, bools,
+and symbols. There is also an atom for raw bytes. Raw bytes corresponds
+to a []byte in Go, and is constructed with (raw `content`). Raw bytes
+are mostly used to manipulate packets or byte buffers received from
+external parties.
+
 The following are different kinds of literal syntax for these atoms.
 
 ```clojure
