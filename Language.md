@@ -39,10 +39,11 @@ by parentheses
 ```
 
 You can also just describe plain pairs (cons-cells in which the tail is not
-necessarily a list) using the dotted syntax.
+necessarily a list) using the \ (replaces dot, because dot is re-appropriated
+for method selection) syntax.
 
 ```clojure
-(a . b)
+(a \ b)
 ```
 
 ### Arrays
