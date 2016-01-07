@@ -33,6 +33,47 @@ Note that semicolons are used for single-line comments. The syntax for symbols
 is quite flexible. Any non-whitespace character other than `'` or `#` can be
 used in a symbol.
 
+### Assignment
+
+Assignment is done using either the (def) or the (set) operators.
+
+`(def x 10)` will always define a new variable x in the current scope. If there is already an x in the current scope, it will be replaced. No scope up the stack will ever be effected. `def` should be your choice for most operations.
+
+While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. The expression `(set x 10)` will replace the value of x with 10 if x is already defined in the current scope. However, if x is not found in the current scope, we will search up the scope stack for an earlier binding to x. If x is indeed found up the stack, the value of x in that higher scope will be updated to 10. This is essential is some cases, but should be used with care.
+
+### For loops
+
+For loops in GoDiesel are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
+
+```clojure
+(for [initializer  predicate  advance]
+     body)
+```
+For example, here is counting to 0..9:
+
+```clojure
+(def sum 0)
+(for [(def i 0) (< i 10) (def i (+ 1 i))] 
+     (println i)
+     (def sum (+ i)))
+```
+Here is an example using a for loop to go though a hash. We plan to add a convenience method for this task in the future.
+
+```clojure
+> (def h (hash a:3 b:5))
+{a 3 b 5}
+> (def k (keys h))
+[a b]
+> (for [(def i 0) (< i (len k)) (def i (+ 1 i))] 
+     (printf "my hash value %v for key %v\n" 
+        (hget h (aget k i)) 
+        (str (aget k i))))
+my hash value 3 for key a
+my hash value 5 for key b
+2
+> 
+```
+
 ### Lists
 
 Lists are just cons-cell lists like in other LISP dialects and are delimited
@@ -188,6 +229,10 @@ The following builtin functions are provided by the language runtime.
 
  * `source` run code from named path
  * `req`    (require) macro to run code from named path, no quotes around path needed.
+
+### Loops
+
+ * `for` loop; as in C
 
 ### Integer shift operations
 
