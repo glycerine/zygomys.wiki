@@ -35,11 +35,11 @@ used in a symbol.
 
 ### Assignment
 
-Assignment is done using either the (def) or the (set) operators.
+Assignment is done using either the (def) or the (set) operator.
 
-`(def x 10)` will always define a new variable x in the current scope. If there is already an x in the current scope, it will be replaced. No scope up the stack will ever be effected. `def` should be your choice for most operations.
+`(def x 10)` will always define a new variable `x` in the current scope. If there is already an `x` in the current scope, it will be replaced. No scope up the stack will ever be effected. `def` should be your choice for most operations.
 
-While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. The expression `(set x 10)` will replace the value of x with 10 if x is already defined in the current scope. However, if x is not found in the current scope, we will search up the scope stack for an earlier binding to x. If x is indeed found up the stack, the value of x in that higher scope will be updated to 10. This is essential is some cases, but should be used with care.
+While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. Like def expression `(set x 10)` will update the value of `x` with 10 if `x` is already defined in the current scope, and define a new binding if there is no `x` anywhere on the stack. However, if `x` is not found in the current scope, we will search up the scope stack for an earlier binding to `x`. If `x` is indeed found up the stack, the value of `x` in that higher scope will be updated to 10. If no binding is found, a local one is created. The non-local update of 'set' is essential is some cases, but should be used with care.
 
 ### For loops
 
