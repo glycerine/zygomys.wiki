@@ -74,6 +74,21 @@ my hash value 5 for key b
 > 
 ```
 
+### Ranging over hashes
+
+The `range` macro acts like a for-range loop in Go, assigning successive
+keys and values to the variables you name. In the example below, `k` gets
+each key in turn, and `v` gets each value from hash `h`.
+
+```clojure
+> (def h (hash a:44 b:55 c:77 d:99))
+> (def s "")
+> (range k v h (set s (concat s " " (str k) "-maps->" (str v))))
+> s
+" a-maps->44 b-maps->55 c-maps->77 d-maps->99"
+>
+```
+
 ### Lists
 
 Lists are just cons-cell lists like in other LISP dialects and are delimited
