@@ -100,7 +100,7 @@ by parentheses
 ```
 
 You can also just describe plain pairs (cons-cells in which the tail is not
-necessarily a list) using the \ character. The backslash \(replaces the dot
+necessarily a list) using the \ character. The backslash \ replaces the dot
 of traditional lisp syntax,because dot is re-purposed
 for method selection syntax (planned).
 
