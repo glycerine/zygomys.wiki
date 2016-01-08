@@ -31,7 +31,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 
 Note that semicolons are used for single-line comments. The syntax for symbols
 is quite flexible. Symbols cannot contain whitespace or `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`,
-`'`, `#`, `:`, `^`, `.`, `&`, and `\\` (backtick). Any other character can be used in a symbol.
+`'`, `#`, `:`, `^`, `.`, `&`, and `` ` `` (backtick). Any other character can be used in a symbol.
 
 ### Assignment
 
