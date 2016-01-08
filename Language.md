@@ -30,7 +30,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
-is quite flexible. Any non-whitespace character other than `'` or `#` can be
+is quite flexible. Any non-whitespace character other than `'`, `#`, `:`, `^`, `.`, or `\`` can be
 used in a symbol.
 
 ### Assignment
