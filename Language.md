@@ -4,7 +4,7 @@
 
 GoDiesel has seven types of Atoms: ints, floats, strings, chars, bools,
 and symbols. There is also an atom for raw bytes. Raw bytes corresponds
-to a []byte in Go, and is constructed with (raw `content`). Raw bytes
+to a `[]byte` in Go, and is constructed with (raw `content`). Raw bytes
 are mostly used to manipulate packets or byte buffers received from
 external parties.
 
@@ -46,7 +46,7 @@ While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful 
 For loops in GoDiesel are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
 
 ```clojure
-(for [initializer  predicate  advance]
+(for [(initializer) (test) (advance)]
      body)
 ```
 For example, here is counting to 0..9:
@@ -57,7 +57,7 @@ For example, here is counting to 0..9:
      (println i)
      (def sum (+ i)))
 ```
-Here is an example using a for loop to go though a hash. We plan to add a convenience method for this task in the future.
+Here is an example using a for loop to go though a hash. While it is easier to use the `range` loop (below) for this purpose, the example illustrates just how much code the `range` macro saves you.
 
 ```clojure
 > (def h (hash a:3 b:5))
@@ -100,8 +100,9 @@ by parentheses
 ```
 
 You can also just describe plain pairs (cons-cells in which the tail is not
-necessarily a list) using the \ (replaces dot, because dot is re-appropriated
-for method selection) syntax.
+necessarily a list) using the \ character. The backslash \(replaces the dot
+of traditional lisp syntax,because dot is re-purposed
+for method selection syntax (planned).
 
 ```clojure
 (a \ b)
@@ -248,6 +249,7 @@ The following builtin functions are provided by the language runtime.
 ### Loops
 
  * `for` loop; as in C
+ * `range` loops over hashes; as in Go.
 
 ### Integer shift operations
 
@@ -306,12 +308,19 @@ The following builtin functions are provided by the language runtime.
  * `print`
  * `printf`
  * `str` stringifies its argument
+ * `json` / `unjson` for JSON encoding/decoding of records
 
 ### symbol functions
 
  * `str2sym`
  * `sym2str`
  * `gensym`
+
+### serialization
+
+ * `json` / `unjson`
+ * `msgpack` / `unmsgpack`
+ * a native Go struct can be associated with each record
 
 ### Array Functions
 
@@ -417,7 +426,7 @@ The `(defmap)` macro creates a named record type. The underlying hashmap can be 
 ### Generic Container Operations
 
 The `append` function can append an expression to the end of an array or
-a character onto the end of a list.
+a character onto the end of a string.
 
 ```clojure
 (append [0 1] 2) ; => [0 1 2]
@@ -432,5 +441,5 @@ The `concat` function can concatenate two arrays, two strings, or two lists
 (concat '(1 2) '(3 4)) ; => (1 2 3 4)
 ```
 
-The `len` function returns the number of elements in an array or number of
-characters in a string.
+The `len` function returns the number of elements in an array, keys in a hash,
+or number of characters in a string.
