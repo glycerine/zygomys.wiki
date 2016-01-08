@@ -31,7 +31,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 
 Note that semicolons are used for single-line comments. The syntax for symbols
 is flexible. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`,
-`'`, `#`, `:`, `^`, `.`, `&`, `\`, `|`, `<`, `>`, nor `` ` `` (backticks delimit raw strings literals). Any other character can be used in a symbol.
+`'`, `#`, `:`, `^`, `.`, `&`, `\`, `|`, '%', '$', nor `` ` `` (backticks delimit raw strings literals). Any other character can be used in a symbol.
 
 ### Assignment
 
@@ -267,6 +267,8 @@ The following builtin functions are provided by the language runtime.
 
 ### Boolean operations
 
+ * `and`
+ * `or`
  * `not`
 
 ### Arithmetic
