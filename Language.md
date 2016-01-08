@@ -356,7 +356,8 @@ Arrays are mutable in GoDiesel.
 
 The `list`, `cons`, `first`, and `rest` functions operate the same as in
 other LISP dialects. Note, however, that `first` and `rest` can also work on
-arrays.
+arrays. The `second` function on lists and arrays gets the second element;
+the is different from `rest` which returns a sequence after the `first`.
 
 ### String Functions
 
