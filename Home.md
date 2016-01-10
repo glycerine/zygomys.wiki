@@ -5,8 +5,8 @@ interpreter can be compiled or cross-compiled for any platform Go runs on.
  * [The Language](Language)
  * [The Go API](Go-API)
 
-The godiesel library REPL can easily be embedded as a library in your Go
-application, creating an interactive command-line for your application.
+The zygo library REPL can easily be used either standalone or embedded as a library in your Go
+application. This facilitates creating an interactive command-line for your application.
 
 ### Differences from traditional LISP syntax
 
