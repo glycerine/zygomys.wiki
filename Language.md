@@ -325,6 +325,14 @@ The following builtin functions are provided by the language runtime.
  * `msgpack` / `unmsgpack`
  * a native Go struct can be associated with each record
 
+### utilities
+
+ * `slurpf` read newline delimited file into an array of strings
+ * `(write val path)` macro and `(writef val "path")` function write val to path
+ * `owrite` and `owritef` same as `write` and `writef` but will clobber any existing path
+ * `system` shell out and return the combined output as a string
+ * `flatten` turn nested lists of strings into one flat array
+
 ### Array Functions
 
 The `array` function can be used to construct an array. It is identical to
