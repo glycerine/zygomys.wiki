@@ -41,6 +41,15 @@ Assignment is done using either the (def) or the (set) operator.
 
 While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. Like def expression `(set x 10)` will update the value of `x` with 10 if `x` is already defined in the current scope, and define a new binding if there is no `x` anywhere on the stack. However, if `x` is not found in the current scope, we will search up the scope stack for an earlier binding to `x`. If `x` is indeed found up the stack, the value of `x` in that higher scope will be updated to 10. If no binding is found, a local one is created. The non-local update of 'set' is essential is some cases, but should be used with care.
 
+### Multiple assignement
+
+`(mdef a b c (list 1 2 3))` will assign value 1 to symbol `a`, value 2 to symbol `b`, and value 3 to symbol `c`. The last element of an mdef must be a list. If the list has fewer elements than the target symbols that are provided, it is an error. However it is perfectly acceptible to assign to fewer symbols than the list holds. `mdef` is often used in conjunction with `hpair` to fetch a key and its corresponding value. For example,
+
+```clojure
+(mdef key val (hpair myhash 0))
+```
+will fetch the first (because it was given the `0` argument) key and value from `myhash`.
+
 ### For loops
 
 For loops in Zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
@@ -125,6 +134,15 @@ Zygomys has mutable hashmaps which use Go maps internally. The literal syntax us
 {'a 3
  'b 2}
 ```
+
+Using the `:` alternative quoting mechanism, the same map can be written more readably as
+
+```clojure
+{a:3 b:2}
+;; or
+(hash a:3 b:2)
+```
+The colon does not become a part of the symbols `a` and `b` in the above example. It simply acts like a quote `'` operation, but on the right-hand-side of the symbol.
 
 The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, or symbols.
 
@@ -252,6 +270,25 @@ The following builtin functions are provided by the language runtime.
  * `for` loop; as in C
  * `range` loops over hashes; as in Go.
 
+### Macros
+
+ * `defmac` defines a macro. Macros use function syntax, with arguments in [] an array.
+ * vargs after `&` support, for example the `range` macro is defined as:
+
+```clojure
+(defmac range [key value my-hash & body]
+  ^(let [n (len ~my-hash)]
+      (for [(def i 0) (< i n) (def i (+ i 1))]
+        (begin
+          (mdef (quote ~key) (quote ~value) (hpair ~my-hash i))
+          ~@body))))
+```
+
+ * `^` is the syntax-quote shortcut (rather than backtick).
+ * `~` is unquote. Use `(quote ~sym)` to capture the actual symbol name used in the argument (as above in the `range` example).
+ * `~@` is splicing-unquote. See the body vararg in the `range` example.
+ * `macexpand` given an expression, returns the quoted expansion without running it. Useful for debugging macros.
+
 ### Integer shift operations
 
  * `sll` (shift-left logical)
@@ -369,6 +406,8 @@ other LISP dialects. Note, however, that `first` and `rest` can also work on
 arrays. The `second` function on lists and arrays gets the second element;
 the is different from `rest` which returns a sequence after the `first`.
 
+The `flatten` function will convert a nested list of strings and symbols into a flattened array of strings.
+
 ### String Functions
 
 The `sget` function is similar to the `aget` function, except it operates on
@@ -455,3 +494,11 @@ The `concat` function can concatenate two arrays, two strings, or two lists
 
 The `len` function returns the number of elements in an array, keys in a hash,
 or number of characters in a string.
+
+### Debug facilities
+
+Mostly for system development, several REPL-only special commands are recognized that let one see exactly what the interpreter is doing as it generates and executes expressions.
+
+ * `debug` an `undebug` turn on and off the system tracing facility -- warning, very low level! :-)
+ * `dump` will show the current environment's functions instruction and stack
+ * `dump function` will dump a specific function by name
