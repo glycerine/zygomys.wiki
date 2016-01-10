@@ -1,14 +1,14 @@
-## Running GoDiesel in Go
+## Running Zygomys in Go
 
-An instance of the GoDiesel interpreter is represented by a `Gdsl` struct.
+An instance of the Zygomys interpreter is represented by a `Glisp` struct.
 You can create one using the `NewGlisp` function.
 
 ```go
-env := gdsl.NewGlisp()
+env := zygo.NewGlisp()
 ```
 
 To add code to the environment, you will need to call any of the three
-load methods on the environment, which will compile GoDiesel code into VM
+load methods on the environment, which will compile Zygomys code into VM
 instructions and add the instructions to the environment. The methods are
 named LoadString, LoadFile, and LoadStream. They will take as arguments a Go
 string, a file pointer, or an `io.RuneReader`, respectively.
@@ -41,7 +41,7 @@ to trace down your bug by inspecting the functions in the stack trace.
 To reset the environment to a sane state, just call the `Clear` method.
 Once you have called `Clear`, you can proceed to load and run more code.
 
-## GoDiesel Types
+## Zygomys Types
 
 The different types of LISP values are represented by the `Sexp` interface.
 Most of the subtypes correspond to regular Go values.
@@ -56,9 +56,9 @@ Most of the subtypes correspond to regular Go values.
 
 The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFunction`.
 
-A GoDiesel symbol contains a name and a number. Two symbols created with the same
+A Zygomys symbol contains a name and a number. Two symbols created with the same
 name in the same environment are guaranteed to have the same number.
-In Go, symbols must be created using the `MakeSymbol` method of the `Gdsl` struct.
+In Go, symbols must be created using the `MakeSymbol` method of the `Glisp` struct.
 
 ```go
 sym1 := env.MakeSymbol("foo")
@@ -72,7 +72,7 @@ You can create a pair using the `Cons` function and access their head and tail
 using the `Head` and `Tail` methods.
 
 ```go
-pair := gdsl.Cons(SexpInt(1), SexpInt(2))
+pair := zygo.Cons(SexpInt(1), SexpInt(2))
 pair.Head() == SexpInt(1)
 pair.Tail() == SexpInt(2)
 ```
@@ -81,7 +81,7 @@ If you want a list, you can create one from a slice using the `MakeList`
 function.
 
 ```go
-list := gdsl.MakeList([]Sexp{SexpInt(1), SexpInt(2), SexpInt(3)})
+list := zygo.MakeList([]Sexp{SexpInt(1), SexpInt(2), SexpInt(3)})
 list.Head() // should be 1
 list.Tail() // should be (2 3)
 ```
@@ -90,7 +90,7 @@ You can convert a list back into a slice using the ListToArray function.
 This will return an error if the expression passed in is not really a list.
 
 ```go
-arr, err := gdsl.ListToArray(list)
+arr, err := zygo.ListToArray(list)
 ```
 
 The `SexpHash` type is a Go map, but it would be to difficult to actually access the keys using the normal Go syntax. The suggested way is to use the functions `HashGet`, `HashGetDefault`, `HashSet`, and `HashDelete`. The `HashGet` and `HashGetDefault` functions retrieve a value from the hash given a key. If the key is not found, `HashGet` returns an error, whereas `HashGetDefault` returns the default value given as the third argument. The `HashSet` and `HashDelete` functions correspond to the `hset!` and `hdel!` LISP functions.
@@ -107,7 +107,7 @@ The `SexpFunction` type is an opaque struct. The one thing you can do with
 it in Go is apply it to some other expressions.
 
 ```go
-expr, err := gdsl.Apply(fun, []Sexp{SexpInt(1)})
+expr, err := zygo.Apply(fun, []Sexp{SexpInt(1)})
 // equivalent to (apply fun [1]) in lisp
 ```
 
@@ -123,7 +123,7 @@ You can write functions in Go to be called by LISP code. Your function must
 have a signature like the following.
 
 ```go
-func Function(env *gdsl.Gdsl, name string, args []gdsl.Sexp) (gdsl.Sexp, error) {
+func Function(env *zygo.Glisp, name string, args []zygo.Sexp) (zygo.Sexp, error) {
     // ...
 }
 ```
@@ -156,8 +156,8 @@ env.AddGlobal("foo", SexpStr("bar"))
 
 ## Defining your own types
 
-You can define your own type to be used in GoDiesel by creating a type
-implementing the gdsl.Sexp interface. The only method in this interface is
+You can define your own type to be used in Zygomys by creating a type
+implementing the zygo.Sexp interface. The only method in this interface is
 `SexpString`, which should return a string representing the given type.
 You must provide your own functions for dealing with these types, as none of
 the builtin functions will be able to deal with user-created types.

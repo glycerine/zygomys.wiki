@@ -2,7 +2,7 @@
 
 ### Atoms
 
-GoDiesel has seven types of Atoms: ints, floats, strings, chars, bools,
+Zygomys has seven types of Atoms: ints, floats, strings, chars, bools,
 and symbols. There is also an atom for raw bytes. Raw bytes corresponds
 to a `[]byte` in Go, and is constructed with (raw `content`). Raw bytes
 are mostly used to manipulate packets or byte buffers received from
@@ -43,7 +43,7 @@ While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful 
 
 ### For loops
 
-For loops in GoDiesel are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
+For loops in Zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
 
 ```clojure
 (for [(initializer) (test) (advance)]
@@ -119,7 +119,7 @@ Arrays correspond to Go slices and are delimited by square braces.
 
 ### Hashes
 
-GoDiesel has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
+Zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
 
 ```clojure
 {'a 3
@@ -140,7 +140,7 @@ interpreted literally. This is useful for declaring symbols and lists.
 
 ## Functions
 
-An anonymous function can be declared in GoDiesel like so
+An anonymous function can be declared in Zygomys like so
 
 ```clojure
 (fn [a b] (+ a b))
@@ -204,7 +204,7 @@ This works exactly the same with anonymous functions
 
 ## Conditionals
 
-GoDiesel has only a single conditional statement, `cond`.
+Zygomys has only a single conditional statement, `cond`.
 The syntax is as follows.
 
 ```clojure
@@ -223,7 +223,7 @@ only required portion of this statement. The way to think of this is that the
 first condition/expression pair is an `if` statement, the second is an
 `else if` statement, and the default is the `else` statement.
 
-GoDiesel also provides the short-circuit boolean operators `and` and `or`.
+Zygomys also provides the short-circuit boolean operators `and` and `or`.
 The `and` expression will return the first "falsy" sub-expression or, if all
 sub-expressions are "truthy", the last sub-expression is returned. The `or`
 expression is the opposite, returning the first "truthy" expression or the
@@ -352,7 +352,7 @@ The `aset!` function modifies the value in the array at the given index
 ; arr should now be [0 3 2]
 ```
 
-Arrays are mutable in GoDiesel.
+Arrays are mutable in Zygomys.
 
 ### List Functions
 

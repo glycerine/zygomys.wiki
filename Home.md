@@ -1,4 +1,4 @@
-GoDiesel is a dialect of LISP. It is designed as an embedded extension language
+Zygomys is a dialect of LISP. It is designed as an embedded extension language
 for Go. It is implemented in pure Go as a bytecode interpreter. As a result, the
 interpreter can be compiled or cross-compiled for any platform Go runs on.
 
@@ -96,5 +96,5 @@ in hex: 20
 >
 ```
 
-[reference](http://c2.com/cgi/wiki?SingleNamespaceLisp)
+See also this [reference](http://c2.com/cgi/wiki?SingleNamespaceLisp).
 
