@@ -30,8 +30,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
-is flexible. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`,
-`'`, `#`, `:`, `^`, `.`, `&`, `\`, `|`, `%`, `$`, `"`, `;`, nor `` ` `` (backticks delimit raw strings literals). Any other character can be used in a symbol.
+is more flexible than C. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, nor `` ` `` (backticks delimit raw strings literals). Any other character can be used in a symbol, (including '_', '-', '$' and '.'). Symbols starting with dot '.' are reserved for system uses, Go method invocation being among these uses.
 
 ### Assignment
 
