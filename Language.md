@@ -2,7 +2,7 @@
 
 ### Atoms
 
-Zygomys has seven types of Atoms: ints, floats, strings, chars, bools,
+zygomys has seven types of Atoms: ints, floats, strings, chars, bools,
 and symbols. There is also an atom for raw bytes. Raw bytes corresponds
 to a `[]byte` in Go, and is constructed with (raw `content`). Raw bytes
 are mostly used to manipulate packets or byte buffers received from
@@ -30,8 +30,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
-is flexible. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`,
-`'`, `#`, `:`, `^`, `.`, `&`, `\`, `|`, `%`, `$`, `"`, `;`, nor `` ` `` (backticks delimit raw strings literals). Any other character can be used in a symbol.
+is more flexible than C. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). The dollar `$` is special and is always its own symbol (used for system calls). Any other character can be used in a symbol, (including '_', '-', and '.'). Symbols starting with dot '.' are reserved for system uses, Go method invocation being among these uses.
 
 ### Assignment
 
@@ -52,7 +51,7 @@ will fetch the first (because it was given the `0` argument) key and value from 
 
 ### For loops
 
-For loops in Zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
+For loops in zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
 
 ```clojure
 (for [(initializer) (test) (advance)]
@@ -128,7 +127,7 @@ Arrays correspond to Go slices and are delimited by square braces.
 
 ### Hashes
 
-Zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
+zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
 
 ```clojure
 {'a 3
@@ -158,7 +157,7 @@ interpreted literally. This is useful for declaring symbols and lists.
 
 ## Functions
 
-An anonymous function can be declared in Zygomys like so
+An anonymous function can be declared in zygomys like so
 
 ```clojure
 (fn [a b] (+ a b))
@@ -222,7 +221,7 @@ This works exactly the same with anonymous functions
 
 ## Conditionals
 
-Zygomys has only a single conditional statement, `cond`.
+zygomys has only a single conditional statement, `cond`.
 The syntax is as follows.
 
 ```clojure
@@ -241,7 +240,7 @@ only required portion of this statement. The way to think of this is that the
 first condition/expression pair is an `if` statement, the second is an
 `else if` statement, and the default is the `else` statement.
 
-Zygomys also provides the short-circuit boolean operators `and` and `or`.
+zygomys also provides the short-circuit boolean operators `and` and `or`.
 The `and` expression will return the first "falsy" sub-expression or, if all
 sub-expressions are "truthy", the last sub-expression is returned. The `or`
 expression is the opposite, returning the first "truthy" expression or the
@@ -398,7 +397,7 @@ The `aset!` function modifies the value in the array at the given index
 ; arr should now be [0 3 2]
 ```
 
-Arrays are mutable in Zygomys.
+Arrays are mutable in zygomys.
 
 ### List Functions
 
@@ -500,6 +499,8 @@ or number of characters in a string.
 
 Mostly for system development, several REPL-only special commands are recognized that let one see exactly what the interpreter is doing as it generates and executes expressions.
 
- * `debug` an `undebug` turn on and off the system tracing facility -- warning, very low level! :-)
- * `dump` will show the current environment's functions instruction and stack
- * `dump function` will dump a specific function by name
+ * `.debug` an `.undebug` turn on and off the system tracing facility -- warning, very low level! :-)
+ * `.dump` will show the current environment's functions instruction and stack
+ * `.dump function` will dump a specific function by name
+ * `.ls` will display user symbols
+ * `.gsl` (global listing) will display the symbol table, all bindings.

@@ -1,6 +1,6 @@
-## Running Zygomys in Go
+## Running zygomys in Go
 
-An instance of the Zygomys interpreter is represented by a `Glisp` struct.
+An instance of the zygomys interpreter is represented by a `Glisp` struct.
 You can create one using the `NewGlisp` function.
 
 ```go
@@ -8,7 +8,7 @@ env := zygo.NewGlisp()
 ```
 
 To add code to the environment, you will need to call any of the three
-load methods on the environment, which will compile Zygomys code into VM
+load methods on the environment, which will compile zygomys code into VM
 instructions and add the instructions to the environment. The methods are
 named LoadString, LoadFile, and LoadStream. They will take as arguments a Go
 string, a file pointer, or an `io.RuneReader`, respectively.
@@ -41,7 +41,7 @@ to trace down your bug by inspecting the functions in the stack trace.
 To reset the environment to a sane state, just call the `Clear` method.
 Once you have called `Clear`, you can proceed to load and run more code.
 
-## Zygomys Types
+## zygomys Types
 
 The different types of LISP values are represented by the `Sexp` interface.
 Most of the subtypes correspond to regular Go values.
@@ -56,7 +56,7 @@ Most of the subtypes correspond to regular Go values.
 
 The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFunction`.
 
-A Zygomys symbol contains a name and a number. Two symbols created with the same
+A zygomys symbol contains a name and a number. Two symbols created with the same
 name in the same environment are guaranteed to have the same number.
 In Go, symbols must be created using the `MakeSymbol` method of the `Glisp` struct.
 
@@ -156,7 +156,7 @@ env.AddGlobal("foo", SexpStr("bar"))
 
 ## Defining your own types
 
-You can define your own type to be used in Zygomys by creating a type
+You can define your own type to be used in zygomys by creating a type
 implementing the zygo.Sexp interface. The only method in this interface is
 `SexpString`, which should return a string representing the given type.
 You must provide your own functions for dealing with these types, as none of
