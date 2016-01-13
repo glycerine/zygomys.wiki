@@ -143,7 +143,7 @@ the `AddFunction` method.
 env.AddFunction(Function)
 ```
 
-See the interpreter/time.go file for an example.
+See the repl/time.go file for an example.
 
 ## Adding Global Variables
 
