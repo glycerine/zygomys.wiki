@@ -502,4 +502,4 @@ Mostly for system development, several REPL-only special commands are recognized
  * `.debug` an `.undebug` turn on and off the system tracing facility -- warning, very low level! :-)
  * `.dump` will show the current environment's functions instruction and stack
  * `.dump function` will dump a specific function by name
- * `.gsl` (global listing) will display the symbol table, all bindings.
+ * `.gls` (global listing) will display the symbol table, all bindings.
