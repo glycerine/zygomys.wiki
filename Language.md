@@ -361,6 +361,7 @@ The following builtin functions are provided by the language runtime.
  * `json` / `unjson`
  * `msgpack` / `unmsgpack`
  * a native Go struct can be associated with each record
+ * `togo` to reify a Go struct that matches the record
 
 ### utilities
 

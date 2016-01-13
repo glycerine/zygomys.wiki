@@ -161,3 +161,22 @@ implementing the zygo.Sexp interface. The only method in this interface is
 `SexpString`, which should return a string representing the given type.
 You must provide your own functions for dealing with these types, as none of
 the builtin functions will be able to deal with user-created types.
+
+## Registering Go structs, creating corresponding records, and automatically configuring a tree of Go structures
+
+The `(goto)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
+
+ 1. add a function to repl/gotypereg.go that returns a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the callgo.go code for a few pre-defined structures that are used in the test code and serve as howto examples.
+
+ 1. recompile zygo, and in your scripts/at the prompt, issue the (defmap snoopy) command to create a new record type. Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
+
+ 1. Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field.
+
+ 1. Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your functions on it.
+   1. The usual function signature applies
+~~~
+   `func GensymFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}`
+~~~
+   1. Add your function's name and implementation to `BuiltinFunctions` in repl/functions.go
+
+ 1. have fun and profit
