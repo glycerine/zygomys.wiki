@@ -173,10 +173,7 @@ The `(goto)` function, internally implemented in the `SexpToGoStructs()` functio
  1. Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field.
 
  1. Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your functions on it.
-   1. The usual function signature applies
-~~~
-   `func GensymFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}`
-~~~
-   1. Add your function's name and implementation to `BuiltinFunctions` in repl/functions.go
 
- 1. have fun and profit
+ 1. The usual function signature applies: `func GensymFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}`
+ 1. Add your function's name and implementation to `BuiltinFunctions` in repl/functions.go
+ 1. profit
