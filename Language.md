@@ -497,6 +497,10 @@ The `concat` function can concatenate two arrays, two strings, or two lists
 The `len` function returns the number of elements in an array, keys in a hash,
 or number of characters in a string.
 
+### new scopes
+
+* `(new-scope ...)` introduces a new scope. The statements in the ... will not leak bindings outside the scope -- that is, unless (set) is used to do so deliberately.
+
 ### Debug facilities
 
 Mostly for system development, several REPL-only special commands are recognized that let one see exactly what the interpreter is doing as it generates and executes expressions.
