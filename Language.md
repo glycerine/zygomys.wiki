@@ -66,7 +66,7 @@ For example, here is counting to 0..9, and summing as we go:
      (set sum (+ sum i)))
 ```
 
-Notice how `set` use is required here to update the `sum` variable which is before the loop, as for-loops create a new nested-scope for the pre-amble and body. The new scope avoids clobber a parent loop varaible by mistake -- the child loop does not have to try to guess what the parent called its variables. This is especially valuable when sourcing unknown other code from within a loop.
+Notice how `set` use is required here to update the `sum` variable which is before the loop, as for-loops create a new nested-scope for the pre-amble and body. The new scope avoids clobbering a parent loop varaible by mistake -- the child loop does not have to try to guess what the parent called its variables. This is especially valuable when sourcing unknown other code from within a loop.
 
 Here is an example using a for loop to go though a hash. While it is easier to use the `range` loop (below) for this purpose, the example illustrates just how much code the `range` macro saves you.
 
