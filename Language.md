@@ -507,7 +507,7 @@ or number of characters in a string.
 
 ### new scopes
 
-* `(new-scope ...)` introduces a new scope. The statements in the ... will not leak bindings outside the scope -- that is, unless (set) is used to do so deliberately.
+* `(new-scope ...)` introduces a new scope. The statements in the ... will not leak bindings or change variables outside the scope -- that is, unless (set) is used to do so deliberately.
 
 ### Debug facilities
 
