@@ -85,11 +85,12 @@ my hash value 5 for key b
 > 
 ```
 
-### Ranging over hashes
+### Ranging over hashes and arrays
 
 The `range` macro acts like a for-range loop in Go, assigning successive
 keys and values to the variables you name. In the example below, `k` gets
-each key in turn, and `v` gets each value from hash `h`.
+each key in turn, and `v` gets each value from hash `h`. You can use
+`range` to iterate through arrays too.
 
 ```clojure
 > (def h (hash a:44 b:55 c:77 d:99))
@@ -98,6 +99,11 @@ each key in turn, and `v` gets each value from hash `h`.
 > s
 " a-maps->44 b-maps->55 c-maps->77 d-maps->99"
 >
+> ;; 
+> (def sum 0) (range i value [10 50 40] (+= sum value)); range over array demo
+> sum
+100
+> ;; i took on 0, 1, 2 in the above, although it wasn't used in this example.
 ```
 
 ### Lists
@@ -317,6 +323,8 @@ The following builtin functions are provided by the language runtime.
  * `/`
  * `mod` (modulo)
  * `**` exponentiation
+ * `+=` `-=` update with set
+ * `++` `--` update with set
 
 ### Comparisons
 
