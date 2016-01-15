@@ -398,6 +398,20 @@ The `aget` function indexes into an array.
 ```clojure
 (aget [0 1 2] 1) ; returns 1
 ```
+`aget` accepts a 3rd default value in case the access is out of bounds
+
+```clojure
+(assert (== 'out-of-bounds-value (aget [0 1 2] 99 'out-of-bounds-value)))
+```
+
+The `:` macro can be used in place of `aget` for more compact notation
+
+```clojure
+(assert (== '33 (:0 [33 44 55])))
+(assert (== '44 (:1 [33 44 55])))
+(assert (== '55 (:2 [33 44 55])))
+(assert (== 'out-of-bounds-value (:99 [33 44 55] 'out-of-bounds-value)))
+```
 
 The `aset!` function modifies the value in the array at the given index
 
