@@ -166,14 +166,25 @@ the builtin functions will be able to deal with user-created types.
 
 The `(goto)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
 
- 1. add a function to repl/gotypereg.go that returns a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the callgo.go code for a few pre-defined structures that are used in the test code and serve as howto examples.
+ 1. Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
 
- 1. recompile zygo, and in your scripts/at the prompt, issue the (defmap snoopy) command to create a new record type. Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
+~~~
+GostructRegistry["event-demo"] = RegistryEntry{Factory: func(env *Glisp) interface{} {
+	return &Event{}
+}}
+~~~
+
+The Factory function will return a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the [zygomys/repl/demo_go_structs.go code](https://github.com/glycerine/zygomys/blob/master/repl/demo_go_structs.go) for a few pre-defined structures that are used in the test code and serve as howto examples.
+
+ 1. Next recompile zygo (type `make` from the zygomys directory) and in your scripts/at the `zygo` prompt, issue the `(defmap snoopy)` command to create a new record type (replace `snoopy` with your structs lisp name). Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
 
  1. Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field.
 
  1. Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your functions on it.
 
- 1. The usual function signature applies: `func GensymFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}`
+ 1. The usual function signature applies, for all user defined lisp functions:
+~~~
+func YourNewFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}
+~~~
  1. Add your function's name and implementation to `BuiltinFunctions` in repl/functions.go
  1. profit
