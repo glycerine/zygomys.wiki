@@ -166,7 +166,7 @@ the builtin functions will be able to deal with user-created types.
 
 The `(togo)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
 
- * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
+ * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with your type's lisp name (typically the same as its json tag name.)
 
 ~~~
 GostructRegistry["event-demo"] = RegistryEntry{
