@@ -169,7 +169,8 @@ The `(goto)` function, internally implemented in the `SexpToGoStructs()` functio
  1. Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
 
 ~~~
-GostructRegistry["event-demo"] = RegistryEntry{Factory: func(env *Glisp) interface{} {
+GostructRegistry["event-demo"] = RegistryEntry{
+     Factory: func(env *Glisp) interface{} {
 	return &Event{}
 }}
 ~~~
