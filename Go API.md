@@ -164,7 +164,7 @@ the builtin functions will be able to deal with user-created types.
 
 ## Registering Go structs, creating corresponding records, and automatically configuring a tree of Go structures
 
-The `(goto)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
+The `(togo)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
 
  * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
 
@@ -179,7 +179,7 @@ The Factory function will return a pointer to a new instance of your Go struct. 
 
  * Next recompile zygo (type `make` from the zygomys directory) and in your scripts/at the `zygo` prompt, issue the `(defmap snoopy)` command to create a new record type (replace `snoopy` with your structs lisp name). Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
 
- * Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs (filling them with data from the hash record. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field. This should mostly be done automatically for you if; e.g. if you make `.method` calls or save a struct to gob using the `(gob)` function. Nonetheless, it's good to know that this is required if you write your own Go add-on function that accesses the GoShadowStruct.
+ * Given a record associated with your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs (filling them with data from the hash record. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field. This should mostly be done automatically for you if; e.g. if you make `.method` calls or save a struct to gob using the `(gob)` function. Nonetheless, it's good to know that this is required if you write your own Go add-on function that accesses the GoShadowStruct.
 
  * Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your native Go functions on it.
 
