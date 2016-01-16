@@ -69,12 +69,12 @@ sym1.Number() == sym2.Number() // should be true
 
 Pairs are represented in Go by a struct containing a head and tail expression.
 You can create a pair using the `Cons` function and access their head and tail
-using the `Head` and `Tail` methods.
+using the `Head` and `Tail` fields.
 
 ```go
 pair := zygo.Cons(SexpInt(1), SexpInt(2))
-pair.Head() == SexpInt(1)
-pair.Tail() == SexpInt(2)
+pair.Head == SexpInt(1)
+pair.Tail == SexpInt(2)
 ```
 
 If you want a list, you can create one from a slice using the `MakeList`
@@ -82,8 +82,8 @@ function.
 
 ```go
 list := zygo.MakeList([]Sexp{SexpInt(1), SexpInt(2), SexpInt(3)})
-list.Head() // should be 1
-list.Tail() // should be (2 3)
+list.Head // should be 1
+list.Tail // should be (2 3)
 ```
 
 You can convert a list back into a slice using the ListToArray function.
