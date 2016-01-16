@@ -166,7 +166,7 @@ the builtin functions will be able to deal with user-created types.
 
 The `(goto)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
 
- 1. Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
+ * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with the types lisp name/json name.
 
 ~~~
 GostructRegistry["event-demo"] = RegistryEntry{
@@ -177,15 +177,15 @@ GostructRegistry["event-demo"] = RegistryEntry{
 
 The Factory function will return a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the [zygomys/repl/demo_go_structs.go code](https://github.com/glycerine/zygomys/blob/master/repl/demo_go_structs.go) for a few pre-defined structures that are used in the test code and serve as howto examples.
 
- 1. Next recompile zygo (type `make` from the zygomys directory) and in your scripts/at the `zygo` prompt, issue the `(defmap snoopy)` command to create a new record type (replace `snoopy` with your structs lisp name). Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
+ * Next recompile zygo (type `make` from the zygomys directory) and in your scripts/at the `zygo` prompt, issue the `(defmap snoopy)` command to create a new record type (replace `snoopy` with your structs lisp name). Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
 
- 1. Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field.
+ * Given your struct `(def s (snoopy))`, simply calling `(togo s)` will reify the Go structs (filling them with data from the hash record. The root of the Go tree is stored in the `SexpHash.GoShadowStruct` field. This should mostly be done automatically for you if; e.g. if you make `.method` calls or save a struct to gob using the `(gob)` function. Nonetheless, it's good to know that this is required if you write your own Go add-on function that accesses the GoShadowStruct.
 
- 1. Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your functions on it.
+ * Create a simple new extension command, and send your record `s` to it. Pick out the `GoShadowStruct`, and call your native Go functions on it.
 
- 1. The usual function signature applies, for all user defined lisp functions:
+ * The usual user-defined-extension function signature applies, for all user defined lisp functions:
 ~~~
 func YourNewFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}
 ~~~
- 1. Lastly, add your function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/repl/functions.go#L823).
- 1. profit
+ * Lastly, add your user-defined-function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/repl/functions.go#L823).
+ * profit
