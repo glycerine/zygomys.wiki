@@ -187,5 +187,5 @@ The Factory function will return a pointer to a new instance of your Go struct. 
 ~~~
 func YourNewFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}
 ~~~
- 1. Add your function's name and implementation to `BuiltinFunctions` in repl/functions.go
+ 1. Lastly, add your function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/repl/functions.go#L823).
  1. profit
