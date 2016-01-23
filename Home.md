@@ -96,7 +96,7 @@ zygo>
 ~~~
 
 Let's illustrate object-oriented style method invocation. Notice that currently
-methods can be associated with any type of object. This may evolve in the future.
+methods can be associated with any type of object. This may evolve in the future. (We are considering adding an optional type discipline.)
 
 ~~~
 zygo> (defn myMethod [self arg1] (concat "self:" (str self) " called with arg1:" (str arg1)))
