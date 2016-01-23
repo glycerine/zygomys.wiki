@@ -30,7 +30,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
-is more flexible than C. Symbols cannot begin with a number. Symbols cannot contain whitespace nor `.`, `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). The dollar `$` is special and is always its own symbol (used for system calls). Other character can be used in a symbol, (including '_' and '-' after the first character). To avoid conflicts between user functions and future features, symbols that begin with an '_' underscore are reserved for system functions and extensions.
+is more flexible than C. Symbols cannot begin with a number. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). The dollar `$` is special and is always its own symbol (used for system calls). Other character can be used in a symbol, (including '_' and '-' after the first character). To avoid conflicts between user functions and future features, symbols that begin with an '_' underscore are reserved for system functions and extensions. Symbols that begin with a dot `.` are called dot-symbols, and these are [treated differently from regular symbols.](https://github.com/glycerine/zygomys/wiki#differences-from-traditional-lisp-syntax)
 
 ### Assignment
 
@@ -39,6 +39,14 @@ Assignment is done using either the (def) or the (set) operator.
 `(def x 10)` will always define a new variable `x` in the current scope. If there is already an `x` in the current scope, it will be updated. No scope up the stack will ever be effected. `def` should be your choice for most operations. Notice that a `for` loop does not create a new scope. `(def)` expressions inside a `for` loop can modify variables established before the loop.
 
 While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. Like def expression `(set x 10)` will update the value of `x` with 10 if `x` is already defined in the current scope, and define a new binding if there is no `x` anywhere on the stack. However, if `x` is not found in the current scope, we will search up the scope stack for an earlier binding to `x`. If `x` is indeed found up the stack, the value of `x` in that higher scope will be updated to 10. If no binding is found, a local one is created. The non-local update of 'set' is essential is some cases, but should be used with care.
+
+As of 2.0, dot-symbols may be used to assign variables as well. For example
+
+```clojure
+(.a = 10) 
+```
+
+uses the `.a` dot-symbol to assign 10 to symbol `a` in the current scope.
 
 ### Multiple assignement
 
