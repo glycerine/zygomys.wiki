@@ -48,7 +48,7 @@ zygo> (.a = 10) ;; bind `a` to 10. Equivalent to (def a 10).
 10
 zygo> a
 10
-zygo> (.a)  ;; not a function, so just gets the value of `a`
+zygo> (.a)  ;; no 2nd argument, so just gets the value of `a`
 10
 zygo> 
 ~~~
