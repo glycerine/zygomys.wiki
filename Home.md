@@ -95,7 +95,28 @@ error in __main:1: dot-symbol '.baby' was followed by non-function '"hi"'.
 zygo> 
 ~~~
 
- * ^ replaces `
+Let's illustrate object-oriented style method invocation. Notice that currently
+methods can be associated with any type of object. This may evolve in the future.
+
+~~~
+zygo> (defn myMethod [self arg1] (concat "self:" (str self) " called with arg1:" (str arg1)))
+zygo> 
+zygo> (def han 'solo)
+solo
+zygo> (def chew 'bacca)
+bacca
+zygo> (.chew myMethod "rocks")
+`self:bacca called with arg1:"rocks"`
+zygo> (def obj "I-am-an-object")
+`I-am-an-object`
+zygo> (obj myMethod "first-param")  ;; no dot-symbol, therefore no call of myMethod in the 2nd position.
+error in __main:14: obj is not a function
+zygo> (.obj myMethod "first-param")
+`self:"I-am-an-object" called with arg1:"first-param"`
+zygo> 
+~~~
+
+ * Minor syntax improvement: ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
 caret ^ instead of the backtick. This allows
