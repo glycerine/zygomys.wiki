@@ -25,6 +25,10 @@ Dot-symbols are simply symbols that start with dot `.` For example, these are do
 
 In contrast, regular symbols are not allowed to start with a dot.
 
+Regular symbols should avoid using any dots, so they can be referenced
+by their corresponding dot-symbols. (Dots are not illegal because file paths
+are occassionally useful as regular symbols.)
+
 What is special about dot-symbols is that they typically evaluate just to themselves. For
 example, at the repl, if we ask for the value of a dot symbol, we get back itself:
 
