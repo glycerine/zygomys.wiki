@@ -10,6 +10,89 @@ application. This facilitates creating an interactive command-line for your appl
 
 ### Differences from traditional LISP syntax
 
+ * dot-symbols
+
+Dot-symbols are one of the most innovative, modern features of zygomys. Dot-symbols avoid
+the need for macros in many cases, provide object-oriented style compact notation,
+and allow assignment with `=` to be expressed naturally.
+
+Dot-symbols are simply symbols that start with dot `.`. For example, these are dot-symbols:
+~~~
+.hello
+.hugs!
+.welcome.home
+~~~
+
+What is special about dot-symbols is that they typically evaluate just to themselves. For
+example, at the repl, if we ask for the value of a dot symbol, we get back itself:
+
+~~~
+zygo> .a
+.a
+zygo> (defn f [d] d)
+zygo> (f .a)
+.a
+zygo> 
+~~~
+
+Notice how the dot-symbol `.a` passed through the function call completely unchanged.
+
+However things change when dot-symbols are called like a function.
+
+~~~
+zygo> (.a)  ;; refers now to the value of `a`, but it's not yet been defined
+error in __main:36: symbol `a` not found
+zygo> (.a = 10) ;; bind `a` to 10. Equivalent to (def a 10).
+10
+zygo> a
+10
+zygo> (.a)  ;; not a function, so just gets the value of `a`
+10
+zygo> 
+~~~
+
+As the example above shows, when dot-symbols are used as the function name (first-position)
+in a function all, then they evaluate to their underlying reference.
+
+ * Using dot-symbols for nested member selection
+
+Dot-symbols that have multiple dots act like path descriptors for referencing nested objects.
+
+Like Go/C++/Java, dot-symbols let one easily pick out members of nested objects:
+
+~~~
+zygo> ;; make an nested object
+zygo> (def sn (snoopy asst: (hornet forecast: (weather desc:"sunny"))))
+ (snoopy asst: (hornet forecast: (weather desc:"sunny")))
+zygo> (.sn.asst)
+ (hornet forecast: (weather desc:"sunny"))
+zygo> (.sn.asst.forecast)
+ (weather desc:"sunny")
+zygo> (.sn.asst.forecast.desc)
+`sunny`
+zygo> 
+
+~~~
+
+
+ * Using dot-symbols for method calls
+
+A object-oriented-style call like `(.baby cry)` will call the method `cry` with the de-referenced
+value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well.
+
+Notice that `(.baby)` alone, without any arguments, is just the value of `baby`.
+
+~~~
+zygo> (def baby 12)
+12
+zygo> (.baby)
+12
+zygo> ;; but note it must refer to a function if given arguments
+zygo> (.baby "hi")
+error in __main:1: dot-symbol '.baby' was followed by non-function '"hi"'.
+zygo> 
+~~~
+
  * ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
