@@ -46,7 +46,7 @@ As of 2.0, dot-symbols may be used to assign variables as well. For example
 (.a = 10) 
 ```
 
-uses the `.a` dot-symbol to assign 10 to symbol `a` in the current scope.
+uses the `.a` dot-symbol to assign 10 to symbol `a` in the current scope. The '=' assignment function acts like `def`, and does not update out-of-scope references like `set`.
 
 ### Multiple assignement
 
