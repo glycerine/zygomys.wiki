@@ -99,20 +99,16 @@ Let's illustrate object-oriented style method invocation. Notice that currently
 methods can be associated with any type of object. This may evolve in the future. (We are considering adding an optional type discipline.)
 
 ~~~
-zygo> (defn myMethod [self arg1] (concat "self:" (str self) " called with arg1:" (str arg1)))
+zygo> (defn myMethod [self arg1] (concat "self:" (str self) " arg1:" (str arg1)))
 zygo> 
-zygo> (def han 'solo)
-solo
-zygo> (def chew 'bacca)
-bacca
-zygo> (.chew myMethod "rocks")
-`self:bacca called with arg1:"rocks"`
 zygo> (def obj "I-am-an-object")
 `I-am-an-object`
-zygo> (obj myMethod "first-param")  ;; no dot-symbol, therefore no call of myMethod in the 2nd position.
+zygo> 
+zygo> (obj myMethod "first-param")  ;; no dot-symbol, no call of myMethod
 error in __main:14: obj is not a function
+zygo> 
 zygo> (.obj myMethod "first-param")
-`self:"I-am-an-object" called with arg1:"first-param"`
+`self:"I-am-an-object" arg1:"first-param"`
 zygo> 
 ~~~
 
