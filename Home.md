@@ -23,6 +23,8 @@ Dot-symbols are simply symbols that start with dot `.` For example, these are do
 .welcome.home
 ~~~
 
+In contrast, regular symbols are not allowed to start with a dot.
+
 What is special about dot-symbols is that they typically evaluate just to themselves. For
 example, at the repl, if we ask for the value of a dot symbol, we get back itself:
 
