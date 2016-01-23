@@ -30,7 +30,7 @@ hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and n
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
-is more flexible than C. Symbols cannot begin with a number. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). The dollar `$` is special and is always its own symbol (used for system calls). Other character can be used in a symbol, (including '_' and '-' after the first character). To avoid conflicts between user functions and future features, symbols that begin with an '_' underscore are reserved for system functions and extensions. Symbols that begin with a dot `.` are called dot-symbols, and these are [treated differently from regular symbols.](https://github.com/glycerine/zygomys/wiki#differences-from-traditional-lisp-syntax)
+is more flexible than C. Symbols cannot begin with a number. Symbols cannot contain whitespace nor `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). The dollar `$` is special and is always its own symbol (used for system calls). Other character can be used in a symbol, (including `_` and `-` after the first character). To avoid conflicts between user functions and future features, symbols that begin with an `_` underscore are reserved for system functions and extensions. Symbols that begin with a dot `.` are called dot-symbols, and these are [treated differently from regular symbols.](https://github.com/glycerine/zygomys/wiki#differences-from-traditional-lisp-syntax)
 
 ### Assignment
 
