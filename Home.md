@@ -16,7 +16,7 @@ Dot-symbols are one of the most innovative, modern features of zygomys. Dot-symb
 the need for macros in many cases, provide object-oriented style compact notation,
 and allow assignment with `=` to be expressed naturally.
 
-Dot-symbols are simply symbols that start with dot `.`. For example, these are dot-symbols:
+Dot-symbols are simply symbols that start with dot `.` For example, these are dot-symbols:
 ~~~
 .hello
 .hugs!
@@ -52,7 +52,7 @@ zygo>
 ~~~
 
 As the example above shows, when dot-symbols are used as the function name (first-position)
-in a function all, then they evaluate to their underlying reference.
+in a function call, then they evaluate to their underlying reference.
 
  * Using dot-symbols for nested member selection
 
@@ -78,7 +78,7 @@ zygo>
  * Using dot-symbols for method calls
 
 A object-oriented-style call like `(.baby cry)` will call the method `cry` with the de-referenced
-value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well.
+value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well. Here we assume that `cry` is a function defined in zygomys. If it refers to a bulitin Go extension function, then the method will get the dot-symbol instead of the dereference. This allows builtin functions to easily act like macros when need be.
 
 Notice that `(.baby)` alone, without any arguments, is just the value of `baby`.
 
