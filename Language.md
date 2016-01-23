@@ -2,7 +2,8 @@
 
 ### Atoms
 
-zygomys has seven types of Atoms: ints, floats, strings, chars, bools,
+zygomys has seven types of Atoms: ints (which are int64 in Go), floats
+(which are float64), strings, chars (runes), bools,
 and symbols. There is also an atom for raw bytes. Raw bytes corresponds
 to a `[]byte` in Go, and is constructed with (raw `content`). Raw bytes
 are mostly used to manipulate packets or byte buffers received from
@@ -23,6 +24,7 @@ The following are different kinds of literal syntax for these atoms.
 #\n ; the newline character
 "asdfsd" ; a string
 asdfsd ; a symbol
+.i_start_with_dot ; a dot-symbol
 true ; the "true" boolean
 false ; the "false" boolean
 `a raw string literal` ; a string, can contain newlines or '"' without \ escaping
