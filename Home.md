@@ -16,12 +16,14 @@ Dot-symbols are one of the most innovative, modern features of zygomys. Dot-symb
 the need for macros in many cases, provide object-oriented style compact notation,
 and allow assignment with `=` to be expressed naturally.
 
-Dot-symbols are simply symbols that start with dot `.`. For example, these are dot-symbols:
+Dot-symbols are simply symbols that start with dot `.` For example, these are dot-symbols:
 ~~~
 .hello
 .hugs!
 .welcome.home
 ~~~
+
+In contrast, regular symbols are not allowed to start with a dot.
 
 What is special about dot-symbols is that they typically evaluate just to themselves. For
 example, at the repl, if we ask for the value of a dot symbol, we get back itself:
@@ -46,13 +48,13 @@ zygo> (.a = 10) ;; bind `a` to 10. Equivalent to (def a 10).
 10
 zygo> a
 10
-zygo> (.a)  ;; not a function, so just gets the value of `a`
+zygo> (.a)  ;; no 2nd argument, so just gets the value of `a`
 10
 zygo> 
 ~~~
 
 As the example above shows, when dot-symbols are used as the function name (first-position)
-in a function all, then they evaluate to their underlying reference.
+in a function call, then they evaluate to their underlying reference.
 
  * Using dot-symbols for nested member selection
 
@@ -78,7 +80,7 @@ zygo>
  * Using dot-symbols for method calls
 
 A object-oriented-style call like `(.baby cry)` will call the method `cry` with the de-referenced
-value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well.
+value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well. Here we assume that `cry` is a function defined in zygomys. If it refers to a bulitin Go extension function, then the method will get the dot-symbol instead of the dereference. This allows builtin functions to easily act like macros when need be.
 
 Notice that `(.baby)` alone, without any arguments, is just the value of `baby`.
 
@@ -93,7 +95,24 @@ error in __main:1: dot-symbol '.baby' was followed by non-function '"hi"'.
 zygo> 
 ~~~
 
- * ^ replaces `
+Let's illustrate object-oriented style method invocation. Notice that currently
+methods can be associated with any type of object. This may evolve in the future. (We are considering adding an optional type discipline.)
+
+~~~
+zygo> (defn myMethod [self arg1] (concat "self:" (str self) " arg1:" (str arg1)))
+zygo> 
+zygo> (def obj "I-am-an-object")
+`I-am-an-object`
+zygo> 
+zygo> (obj myMethod "first-param")  ;; no dot-symbol, no call of myMethod
+error in __main:14: obj is not a function
+zygo> 
+zygo> (.obj myMethod "first-param")
+`self:"I-am-an-object" arg1:"first-param"`
+zygo> 
+~~~
+
+ * Minor syntax improvement: ^ replaces `
 
 In macros, templates (syntax-quotes) are introduced by the
 caret ^ instead of the backtick. This allows
@@ -148,7 +167,7 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 >
 ```
 
-* clojure like threading with (-> hash field: field2: ...) for picking out nested fields. Note a difference from clojure however: the colon is always on the trailing (right) side of the symbol. Note that a space after the -> operator is required.
+* clojure like threading with (-> hash field: field2: ...) for picking out nested fields. Note a difference from clojure however: the colon is always on the trailing (right) side of the symbol. Note that a space after the -> operator is required. The newer dot-symbol syntax now offers the same functionality with even more compact notation. Both are retained as one may be easier to generate programmatically.
 
 ```clojure
 > (defmap ranch)
