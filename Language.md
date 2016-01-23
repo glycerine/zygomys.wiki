@@ -543,7 +543,7 @@ Mostly for system development, several REPL-only special commands are recognized
 
 ### system calls
 
-The `$` function issues a shell command and returns the stdout and stderr as a string. For example,
+The `$` macro calls the `system` function; this issues a shell command and returns the stdout and stderr as a string. For example,
 
 ~~~
 zygo> ($pwd)
