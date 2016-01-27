@@ -46,8 +46,8 @@ Once you have called `Clear`, you can proceed to load and run more code.
 The different types of LISP values are represented by the `Sexp` interface.
 Most of the subtypes correspond to regular Go values.
 
- * SexpInt - int
- * SexpFloat - float
+ * SexpInt - int64
+ * SexpFloat - float64
  * SexpChar - rune
  * SexpBool - bool
  * SexpStr - string
