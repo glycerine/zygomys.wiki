@@ -177,6 +177,8 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 > (defmap wood)
 > (def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
 > (assert (== (:friend acre100) "Eeyore"))
+>
+> ;; or using the new dot-symbol syntax:
 > (.acre100.friend)
 `Eeyore`
 > 
