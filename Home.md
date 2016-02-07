@@ -177,7 +177,9 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 > (defmap wood)
 > (def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
 > (assert (== (:friend acre100) "Eeyore"))
->
+> (.acre100.friend)
+`Eeyore`
+> 
 ```
 
 * clojure like threading with (-> hash field: field2: ...) for picking out nested fields. Note a difference from clojure however: the colon is always on the trailing (right) side of the symbol. Note that a space after the -> operator is required. The newer dot-symbol syntax now offers the same functionality with even more compact notation. Both are retained as one may be easier to generate programmatically.
