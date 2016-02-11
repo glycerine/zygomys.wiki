@@ -61,12 +61,20 @@ will fetch the first (because it was given the `0` argument) key and value from 
 
 ### For loops
 
-For loops in zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions.
+For loops in zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions. Optionally a label can be attached to the for loop (the label is a quoted symbol, typically quoted using a trailing colon). The unlabeled for loop looks like:
 
 ```clojure
 (for [(initializer) (test) (advance)]
      body)
 ```
+
+In contrast, the labeled for loop looks like the following, where `outer-loop:` is the label.
+
+```clojure
+(for outer-loop: [(initializer) (test) (advance)]
+     body)
+```
+
 For example, here is counting to 0..9, and summing as we go:
 
 ```clojure
@@ -93,6 +101,28 @@ my hash value 3 for key a
 my hash value 5 for key b
 2
 > 
+```
+
+Last but not least, here is an example of a nested for loop using a labeled break and a labeled continue:
+
+```clojure
+(def isum 0)
+(def jsum 0)
+(for outer-loop: [(def i 1) (< i 5) (.i = (+ i 1))]
+     (.isum = (+ isum i))
+
+     (for inner-loop: [(def j 1) (< j 5) (.j = (+ j 1))]
+          (set jsum (+ jsum j))
+          (cond (> j 2) (continue outer-loop:)
+                (and (> i 2) (> j 3)) (break outer-loop:)
+                null)
+          (set jsum (+ jsum 1000))
+     )
+)
+(printf "isum is %d\n" isum)
+(printf "jsum is %d\n" jsum)
+(assert (== isum 10))
+(assert (== jsum 8024))
 ```
 
 ### Ranging over hashes and arrays
