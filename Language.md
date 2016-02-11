@@ -14,6 +14,7 @@ The following are different kinds of literal syntax for these atoms.
 ```clojure
 3 ; an int
 -21 ; a negative int
+null ; the null value; the empty list () is also represented by null.
 0x41 ; int in hexadecimal
 0o755 ; int in octal
 0b1110 ; int in binary
@@ -27,8 +28,8 @@ asdfsd ; a symbol
 .i_start_with_dot ; a dot-symbol
 true ; the "true" boolean
 false ; the "false" boolean
-`a raw string literal` ; a string, can contain newlines or '"' without \ escaping
-hello:  ; the same symbol as 'hello. The colon terminates like whitespace, and no leading ' is required.
+`a raw string literal` ; like Go raw strings
+hello:  ; the same symbol as 'hello. The colon quotes and ends the symbol.
 ```
 
 Note that semicolons are used for single-line comments. The syntax for symbols
