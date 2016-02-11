@@ -103,15 +103,16 @@ my hash value 5 for key b
 > 
 ```
 
-Last but not least, here is an example of a nested for loop using a labeled break and a labeled continue:
+Last but not least, here is an example of a nested for loop using a labeled break and a labeled continue. We
+make use of the `++` macro which is easy to read, and simply increments its argument by 1 using `set`.
 
 ```clojure
 (def isum 0)
 (def jsum 0)
-(for outer-loop: [(def i 1) (< i 5) (.i = (+ i 1))]
+(for outer-loop: [(def i 1) (< i 5) (++ i)]
      (.isum = (+ isum i))
 
-     (for inner-loop: [(def j 1) (< j 5) (.j = (+ j 1))]
+     (for inner-loop: [(def j 1) (< j 5) (++ j)]
           (set jsum (+ jsum j))
           (cond (> j 2) (continue outer-loop:)
                 (and (> i 2) (> j 3)) (break outer-loop:)
