@@ -13,7 +13,7 @@ application. This facilitates creating an interactive command-line for your appl
 When you don't want script to read/write the filesystem or issue system calls, you
 can sandbox it.
 
-Start the repl with `zygo -sandbox`. (See also the -quiet flag).
+Start the repl with `zygo -sandbox`. (See also the `-quiet` flag).
 
 When embedding use the `NewGlispSandbox()` method in place of `NewGlisp()`.
 
