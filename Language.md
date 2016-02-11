@@ -352,8 +352,8 @@ The following builtin functions are provided by the language runtime.
 
 ### Boolean operations
 
- * `and`
- * `or`
+ * `and` (short circuits)
+ * `or`  (short circuits)
  * `not`
 
 ### Arithmetic
