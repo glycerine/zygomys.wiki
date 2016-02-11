@@ -8,7 +8,7 @@ interpreter can be compiled or cross-compiled for any platform Go runs on.
 The zygo library REPL can easily be used either standalone or embedded as a library in your Go
 application. This facilitates creating an interactive command-line for your application.
 
-### sandboxing the repl
+### Sandboxing the repl
 
 When you don't want script to read/write the filesystem or issue system calls, you
 can sandbox it.
