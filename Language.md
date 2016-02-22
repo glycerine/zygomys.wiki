@@ -379,7 +379,7 @@ The following builtin functions are provided by the language runtime.
 
 ### Type Introspection
 
- * `type` (returns the type as a string)
+ * `type?` (returns the type as a string)
  * `zero?` (returns true only for 0, 0.0, and null character)
  * `null?` (returns true only for ())
  * `empty?` (returns true only for (), [], and {})
