@@ -24,10 +24,16 @@ When embedding use the `NewGlispSandbox()` method in place of `NewGlisp()`.
 The `=` sign represents assignment. To support Go-like multiple assignment, the `=` assignment operator supports multiple values on either side of the `=` sign. After the following assignment,
 
 ```clojure
-(a, b, c = 1, "two", 3)
+(a b c = 1 "two" 3)
 ```
 
 `a` will be 1, `b` will be "two", and `c` will be 3.
+
+Note that commas act like whitespace; use them for style or ease of reading. The following is equivalent to the above:
+
+```clojure
+(a, b, c = 1, "two", 3)
+```
 
  * dot-symbols
 
