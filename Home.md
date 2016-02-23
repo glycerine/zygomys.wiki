@@ -19,6 +19,16 @@ When embedding use the `NewGlispSandbox()` method in place of `NewGlisp()`.
 
 ### Differences from traditional LISP syntax
 
+ * Using `=` for assignment and multiple assignment
+
+The `=` sign represents assignment. To support Go-like multiple assignment, the `=` assignment operator supports multiple values on either side of the `=` sign. After the following assignment,
+
+```clojure
+(a, b, c = true, false, true)
+```
+
+`a` and `c` will be true, while `b` will be false.
+
  * dot-symbols
 
 Dot-symbols are one of the most innovative, modern features of zygomys. Dot-symbols avoid
