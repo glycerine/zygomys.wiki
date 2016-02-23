@@ -60,6 +60,12 @@ uses the `.a` dot-symbol to assign 10 to symbol `a` in the current scope. The '=
 ```
 will fetch the first (because it was given the `0` argument) key and value from `myhash`.
 
+To support Go-like multiple assignment, the `=` assignment operator now supports multiple values on either side of the `=` sign:
+
+```clojure
+(a, b, c = true, false, true)
+```
+
 ### For loops
 
 For loops in zygomys are patterned after loops in C. There are three parts to the loop expression: the initializer, the predicate, and the advance. These three parts are written in an array before the body expressions. Optionally a label can be attached to the for loop (the label is a quoted symbol, typically quoted using a trailing colon). The unlabeled for loop looks like:
