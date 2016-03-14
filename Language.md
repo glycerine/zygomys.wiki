@@ -14,7 +14,7 @@ The following are different kinds of literal syntax for these atoms.
 ```clojure
 3 ; an int
 -21 ; a negative int
-null ; the null value; the empty list () is also represented by null.
+nil ; the nil value; the empty list () is also represented by nil.
 0x41 ; int in hexadecimal
 0o755 ; int in octal
 0b1110 ; int in binary
