@@ -97,7 +97,7 @@ Here is an example using a for loop to go though a hash. While it is easier to u
 
 ```clojure
 > (def h (hash a:3 b:5))
-{a 3 b 5}
+(hash a 3 b 5)
 > (def k (keys h))
 [a b]
 > (for [(def i 0) (< i (len k)) (def i (+ 1 i))] 
@@ -183,18 +183,16 @@ Arrays correspond to Go slices and are delimited by square braces.
 
 ### Hashes
 
-zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses curly braces
+zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses the (hash ) form.
 
 ```clojure
-{'a 3
- 'b 2}
+(hash 'a 3
+ 'b 2)
 ```
 
 Using the `:` alternative quoting mechanism, the same map can be written more readably as
 
 ```clojure
-{a:3 b:2}
-;; or
 (hash a:3 b:2)
 ```
 The colon does not become a part of the symbols `a` and `b` in the above example. It simply acts like a quote `'` operation, but on the right-hand-side of the symbol.
@@ -490,28 +488,28 @@ characters of a string instead of elements of a list.
 The `hget` function retrieves a value from the hashmap by key.
 
 ```
-(def h {'a 2 'b 3})
+(def h (hash 'a 2 'b 3))
 (hget h 'a) ; => 2
 ```
 
 You can give the `hget` function a third argument, which is the default value that will be returned if the key is not found. If no default is given and the key is not found, a runtime error will occur.
 
 ```
-(hget {'a 3} 'b 0) ; => 0
+(hget (hash 'a 3) 'b 0) ; => 0
 ```
 
 The `hset!` function works similar to `aset!` but using a key instead of an index.
 
 ```
-(def h {'a 3})
-(hset! h 'a 2) ; h is now {'a 2}
+(def h (hash 'a 3))
+(hset! h 'a 2) ; h is now (hash 'a 2)
 ```
 
 The `hdel!` function takes a hash and a key and deletes the given key from the hash.
 
 ```
-(def h {'a 3 'b 2})
-(hdel! h 'a) ; h is now {'b 2}
+(def h (hash 'a 3 'b 2))
+(hdel! h 'a) ; h is now (hash 'b 2)
 ```
 
 ### Record definition
