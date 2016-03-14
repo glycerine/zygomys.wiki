@@ -229,7 +229,7 @@ a list.
 ## Bindings
 
 A binding can be added in the current scope using `def`. You can also create
-a new scope and declare bindings in it using `let` or `let*`.
+a new scope and declare bindings in it using `let` or `letseq` (`letseq` replaces `let*`).
 
 ```clojure
 (def a 3)
@@ -239,15 +239,15 @@ a new scope and declare bindings in it using `let` or `let*`.
     (* a b))
 ; returns 12
 
-(let* [a 2
+(letseq [a 2
        b (+ a 1)]
     (+ a b))
 ; returns 5
 ```
 
-The difference between `let` and `let*` is that `let` creates bindings all at
+The difference between `let` and `letseq` is that `let` creates bindings all at
 once, so you will not be able to access earlier bindings in later bindings.
-The `let*` form creates bindings one by one, so each binding can access
+The `letseq` form creates bindings one by one, sequentially, so each binding can access
 bindings declared before it.
 
 ## Calling functions
@@ -350,10 +350,10 @@ The following builtin functions are provided by the language runtime.
 
 ### Bitwise operations
 
- * `bit-and`
- * `bit-or`
- * `bit-xor`
- * `bit-not` (one's complement)
+ * `bitAnd`
+ * `bitOr`
+ * `bitXor`
+ * `bitNot` (one's complement)
 
 ### Boolean operations
 
@@ -459,11 +459,11 @@ The `:` macro can be used in place of `aget` for more compact notation
 (assert (== 'out-of-bounds-value (:99 [33 44 55] 'out-of-bounds-value)))
 ```
 
-The `aset!` function modifies the value in the array at the given index
+The `aset` function modifies the value in the array at the given index
 
 ```clojure
 (def arr [0 1 2])
-(aset! arr 1 3)
+(aset arr 1 3)
 ; arr should now be [0 3 2]
 ```
 
@@ -498,18 +498,18 @@ You can give the `hget` function a third argument, which is the default value th
 (hget (hash 'a 3) 'b 0) ; => 0
 ```
 
-The `hset!` function works similar to `aset!` but using a key instead of an index.
+The `hset` function works similar to `aset` but using a key instead of an index.
 
 ```
 (def h (hash 'a 3))
-(hset! h 'a 2) ; h is now (hash 'a 2)
+(hset h 'a 2) ; h is now (hash 'a 2)
 ```
 
-The `hdel!` function takes a hash and a key and deletes the given key from the hash.
+The `hdel` function takes a hash and a key and deletes the given key from the hash.
 
 ```
 (def h (hash 'a 3 'b 2))
-(hdel! h 'a) ; h is now (hash 'b 2)
+(hdel h 'a) ; h is now (hash 'b 2)
 ```
 
 ### Record definition
@@ -536,7 +536,7 @@ The `(defmap)` macro creates a named record type. The underlying hashmap can be 
 > (:rooms (:attraction disney))
 4
 > 
-> (hset! (:attraction disney) rooms: 34)
+> (hset (:attraction disney) rooms: 34)
 > (:attraction disney)
  (tower rooms:34 view:"spectacular")
 > disney
