@@ -316,7 +316,6 @@ The following builtin functions are provided by the language runtime.
 ### Running code
 
  * `source` run code from named path
- * `req`    (require) macro to run code from named path, no quotes around path needed.
 
 ### Loops
 
