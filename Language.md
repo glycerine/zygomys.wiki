@@ -31,7 +31,7 @@ false ; the "false" boolean
 hello:  ; the same symbol as 'hello. The colon quotes and ends the symbol.
 ```
 
-Comments are Go style, with `/* block comments */` and `//` for comment-until-end-of-line. The syntax for symbols is the [same as that for Go identifiers](https://golang.org/ref/spec#Identifiers). Symbols name program entities such as variables and types. Symbols are a sequence of one or more letters and digits. The first character in an identifier must be a letter.
+[Comments are Go style](https://golang.org/ref/spec#Comments), with `/* block comments */` and `//` for comment-until-end-of-line. The syntax for symbols is the [same as that for Go identifiers](https://golang.org/ref/spec#Identifiers). Symbols name program entities such as variables and types. Symbols are a sequence of one or more letters and digits. The first character in an identifier must be a letter.
 
 To avoid conflicts between user functions and future features, symbols that begin with an `_` underscore are reserved for system functions and extensions.
 
