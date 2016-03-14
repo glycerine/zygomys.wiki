@@ -21,8 +21,8 @@ null ; the null value; the empty list () is also represented by null.
 4.1 ; a float
 -2.3 ; a negative float
 1.3e20 ; a float in scientific notation
-#c ; the character 'c'
-#\n ; the newline character
+'c' ; the character 'c'
+'\n' ; the newline character
 "asdfsd" ; a string
 asdfsd ; a symbol
 .i_start_with_dot ; a dot-symbol
@@ -201,12 +201,12 @@ The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strin
 
 ### Quoting
 
-The quote symbol `'` indicates that the following expression should be
+The quote symbol `%` indicates that the following expression should be
 interpreted literally. This is useful for declaring symbols and lists.
 
 ```clojure
-'(1 2 3 4)
-'a-symbol
+%(1 2 3 4)
+%aSymbol
 ```
 
 ## Functions
@@ -551,7 +551,7 @@ a character onto the end of a string.
 
 ```clojure
 (append [0 1] 2) ; => [0 1 2]
-(append "ab" #c) ; => "abc"
+(append "ab" 'c') ; => "abc"
 ```
 
 The `concat` function can concatenate two arrays, two strings, or two lists
