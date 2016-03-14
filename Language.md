@@ -25,15 +25,15 @@ null ; the null value; the empty list () is also represented by null.
 '\n' ; the newline character
 "asdfsd" ; a string
 asdfsd ; a symbol
-.i_start_with_dot ; a dot-symbol
 true ; the "true" boolean
 false ; the "false" boolean
 `a raw string literal` ; like Go raw strings
 hello:  ; the same symbol as 'hello. The colon quotes and ends the symbol.
 ```
 
-Note that semicolons are used for single-line comments. The syntax for symbols
-is more flexible than C. Symbols cannot begin with a number. Symbols cannot contain whitespace nor `&`, `~`, `@`, `(`, `)`, `[`, `]`, `{`, `}`, `'`, `#`, `:`, `^`, `\`, `|`, `%`, `"`, `;`, `$`, nor `` ` `` (backticks delimit raw strings literals). Commas are considered whitespace, as in Clojure, and cannot appear in symbols. Other character can be used in a symbol, (including `_` and `-` after the first character). To avoid conflicts between user functions and future features, symbols that begin with an `_` underscore are reserved for system functions and extensions. Symbols that begin with a dot `.` are called dot-symbols, and these are [treated differently from regular symbols.](https://github.com/glycerine/zygomys/wiki#differences-from-traditional-lisp-syntax) Regular symbols cannot start with `.`, and should avoid `.` entirely to allow fields to be referenced by dot-symbols. Dots are not prohibited after the first position of regular symbols because filenames often end up as symbols -- for example when using the `(req path)` macro to include a file.
+Comments are Go style, with `/* block comments */` and `//` for comment-until-end-of-line. The syntax for symbols is the [same as that for Go identifiers](https://golang.org/ref/spec#Identifiers). Symbols name program entities such as variables and types. Symbols are a sequence of one or more letters and digits. The first character in an identifier must be a letter.
+
+To avoid conflicts between user functions and future features, symbols that begin with an `_` underscore are reserved for system functions and extensions.
 
 ### Assignment
 
