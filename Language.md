@@ -577,6 +577,7 @@ Mostly for system development, several REPL-only special commands are recognized
  * `.dump function` will dump a specific function by name
  * `.gls` (global listing) will display the symbol table, all bindings.
  * `.ls` will show the internal stacks. Placing `(_ls)` in your code will produce a stack dump at that point in execution, and continue executing.
+ * `(infixExpand {})` will show the converted infix expression in its s-expression form.
 
 ### system calls
 
