@@ -75,10 +75,10 @@ For loops in zygomys are patterned after loops in C. There are three parts to th
      body)
 ```
 
-In contrast, the labeled for loop looks like the following, where `outer-loop:` is the label.
+In contrast, the labeled for loop looks like the following, where `outerLoop:` is the label.
 
 ```clojure
-(for outer-loop: [(initializer) (test) (advance)]
+(for outerLoop: [(initializer) (test) (advance)]
      body)
 ```
 
@@ -116,13 +116,13 @@ make use of the `++` macro which is easy to read, and simply increments its argu
 ```clojure
 (def isum 0)
 (def jsum 0)
-(for outer-loop: [(def i 1) (< i 5) (++ i)]
+(for outerLoop: [(def i 1) (< i 5) (++ i)]
      (.isum = (+ isum i))
 
-     (for inner-loop: [(def j 1) (< j 5) (++ j)]
+     (for innerLoop: [(def j 1) (< j 5) (++ j)]
           (set jsum (+ jsum j))
-          (cond (> j 2) (continue outer-loop:)
-                (and (> i 2) (> j 3)) (break outer-loop:)
+          (cond (> j 2) (continue outerLoop:)
+                (and (> i 2) (> j 3)) (break outerLoop:)
                 null)
           (set jsum (+ jsum 1000))
      )
@@ -160,8 +160,8 @@ Lists are just cons-cell lists like in other LISP dialects and are delimited
 by parentheses
 
 ```clojure
-(a-function arg1 arg2
-    (another-function arg1 arg2))
+(aFunction arg1 arg2
+    (anotherFunction arg1 arg2))
 ```
 
 You can also just describe plain pairs (cons-cells in which the tail is not
@@ -280,10 +280,10 @@ The syntax is as follows.
 
 ```clojure
 (cond
-    first-condition first-expression
-    second-condition second-expression
+    firstCondition firstExpression
+    secondCondition secondExpression
     ...
-    default-expression)
+    defaultExpression)
 ```
 
 The `cond` statement will check the conditions in order. If the condition is
@@ -329,11 +329,11 @@ The following builtin functions are provided by the language runtime.
  * vargs after `&` support, for example the `range` macro is defined as:
 
 ```clojure
-(defmac range [key value my-hash & body]
-  ^(let [n (len ~my-hash)]
+(defmac range [key value myHash & body]
+  ^(let [n (len ~myHash)]
       (for [(def i 0) (< i n) (def i (+ i 1))]
         (begin
-          (mdef (quote ~key) (quote ~value) (hpair ~my-hash i))
+          (mdef (quote ~key) (quote ~value) (hpair ~myHash i))
           ~@body))))
 ```
 
@@ -421,8 +421,8 @@ The following builtin functions are provided by the language runtime.
 ### utilities
 
  * `slurpf` read newline delimited file into an array of strings
- * `(write val path)` macro and `(writef val "path")` function write val to path
- * `owrite` and `owritef` same as `write` and `writef` but will clobber any existing path
+ * `(writef val "path")` function write val to path
+ * `owritef` same as `writef` but will clobber any existing path
  * `system` shell out and return the combined output as a string
  * `flatten` turn nested lists of strings into one flat array
 
@@ -431,12 +431,12 @@ The following builtin functions are provided by the language runtime.
 The `array` function can be used to construct an array. It is identical to
 the square brace literal syntax.
 
-The `make-array` function creates an array of a given length. By default, the
+The `makeArray` function creates an array of a given length. By default, the
 items in the array are intialized to null.
 
 ```clojure
-(make-array 3) ; => [() () ()]
-(make-array 3 0) ; => [0 0 0]
+(makeArray 3) ; => [() () ()]
+(makeArray 3 0) ; => [0 0 0]
 ```
 
 The `aget` function indexes into an array.
@@ -447,7 +447,7 @@ The `aget` function indexes into an array.
 `aget` accepts a 3rd default value in case the access is out of bounds
 
 ```clojure
-(assert (== 'out-of-bounds-value (aget [0 1 2] 99 'out-of-bounds-value)))
+(assert (== 'outOfBoundsValue (aget [0 1 2] 99 'outOfBoundsValue)))
 ```
 
 The `:` macro can be used in place of `aget` for more compact notation
@@ -456,7 +456,7 @@ The `:` macro can be used in place of `aget` for more compact notation
 (assert (== '33 (:0 [33 44 55])))
 (assert (== '44 (:1 [33 44 55])))
 (assert (== '55 (:2 [33 44 55])))
-(assert (== 'out-of-bounds-value (:99 [33 44 55] 'out-of-bounds-value)))
+(assert (== 'outOfVoundsValue (:99 [33 44 55] 'outOfBoundsValue)))
 ```
 
 The `aset` function modifies the value in the array at the given index
@@ -567,7 +567,7 @@ or number of characters in a string.
 
 ### new scopes
 
-* `(new-scope ...)` introduces a new scope. The statements in the ... will not leak bindings or change variables outside the scope -- that is, unless (set) is used to do so deliberately.
+* `(newScope ...)` introduces a new scope. The statements in the ... will not leak bindings or change variables outside the scope -- that is, unless (set) is used to do so deliberately.
 
 ### Debug facilities
 
