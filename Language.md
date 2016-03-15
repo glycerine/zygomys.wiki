@@ -378,7 +378,7 @@ The following builtin functions are provided by the language runtime.
  * `<=`
  * `>=`
  * `==` (equality check)
- * `not=` or `!=`
+ * `!=`
 
 ### Type Introspection
 
