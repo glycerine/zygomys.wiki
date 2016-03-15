@@ -93,7 +93,7 @@ This will return an error if the expression passed in is not really a list.
 arr, err := zygo.ListToArray(list)
 ```
 
-The `SexpHash` type is a Go map, but it would be to difficult to actually access the keys using the normal Go syntax. The suggested way is to use the functions `HashGet`, `HashGetDefault`, `HashSet`, and `HashDelete`. The `HashGet` and `HashGetDefault` functions retrieve a value from the hash given a key. If the key is not found, `HashGet` returns an error, whereas `HashGetDefault` returns the default value given as the third argument. The `HashSet` and `HashDelete` functions correspond to the `hset!` and `hdel!` LISP functions.
+The `SexpHash` type is a Go map, but it would be to difficult to actually access the keys using the normal Go syntax. The suggested way is to use the functions `HashGet`, `HashGetDefault`, `HashSet`, and `HashDelete`. The `HashGet` and `HashGetDefault` functions retrieve a value from the hash given a key. If the key is not found, `HashGet` returns an error, whereas `HashGetDefault` returns the default value given as the third argument. The `HashSet` and `HashDelete` functions correspond to the `hset` and `hdel` LISP functions.
 
 ```go
 var hash SexpHash

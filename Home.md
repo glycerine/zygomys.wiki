@@ -44,7 +44,7 @@ and allow assignment with `=` to be expressed naturally.
 Dot-symbols are simply symbols that start with dot `.` For example, these are dot-symbols:
 ~~~
 .hello
-.hugs!
+.hugs
 .welcome.home
 ~~~
 
