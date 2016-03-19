@@ -553,6 +553,12 @@ a character onto the end of a string.
 (append "ab" 'c') ; => "abc"
 ```
 
+The `appendslice` will join to slices together without creating nesting.
+
+```clojure
+(appendslice [0 1] [2 3]) ; => [0 1 2 3]
+```
+
 The `concat` function can concatenate two arrays, two strings, or two lists
 
 ```clojure

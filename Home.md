@@ -85,6 +85,9 @@ zygo>
 As the example above shows, when dot-symbols are used as the function name (first-position)
 in a function call, then they evaluate to their underlying reference.
 
+As of 4.3.1, one may also use the single-argument `*` call, as in `(* dot.sym)`, to
+de-reference a dot-symbol and reveal it's binding.
+
  * Using dot-symbols for nested member selection
 
 Dot-symbols that have multiple dots act like path descriptors for referencing nested objects.
