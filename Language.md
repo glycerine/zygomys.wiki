@@ -43,13 +43,11 @@ Assignment is done using either the (def) or the (set) operator.
 
 While `def` is the workhorse, sometimes `set` is needed. `set` is more powerful and thus more dangerous; it can modify non-local variables. Like def expression `(set x 10)` will update the value of `x` with 10 if `x` is already defined in the current scope, and define a new binding if there is no `x` anywhere on the stack. However, if `x` is not found in the current scope, we will search up the scope stack for an earlier binding to `x`. If `x` is indeed found up the stack, the value of `x` in that higher scope will be updated to 10. If no binding is found, a local one is created. The non-local update of 'set' is essential is some cases, but should be used with care.
 
-As of 2.0, dot-symbols may be used to assign variables as well. For example
+Using the infix notation within curly-braces, set may be expressed as in Go:
 
-```clojure
-(.a = 10) 
 ```
-
-uses the `.a` dot-symbol to assign 10 to symbol `a` in the current scope. The '=' assignment function acts like `def`, and does not update out-of-scope references like `set`.
+{a = 10}
+```
 
 ### Multiple assignement
 
@@ -117,7 +115,7 @@ make use of the `++` macro which is easy to read, and simply increments its argu
 (def isum 0)
 (def jsum 0)
 (for outerLoop: [(def i 1) (< i 5) (++ i)]
-     (.isum = (+ isum i))
+     (set isum (+ isum i))
 
      (for innerLoop: [(def j 1) (< j 5) (++ j)]
           (set jsum (+ jsum j))
