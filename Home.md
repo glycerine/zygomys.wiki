@@ -127,15 +127,15 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 
  * `==` instead of `=` for equality checking.
 
-Notice this in the repl snippet above. Its just less confusing to eyes accustomed to more common Go, C, etc. And we may wish to use '=' later for useful purposes.
+Notice this in the repl snippet above. Its just less confusing to eyes accustomed to more common Go, C, etc. And we use '=' for assignment.
 
  * Symbols can be invoked directly
 
 Like scheme, in a function call, we evaluate the (1st) position just like all the other positions. The function position isn't special. This means if a symbol refers to a function's name, you can use that symbol in the first (function name) position, without fuss. No `(funcall sym)` needed as in lisp. There is a single namespace for all symbols.
 
 ```clojure
-> (def myprintsymbol 'printf)
-> (myprintsymbol "in hex: %x\n" 32) ;; invokes printf
+> (def myprintsymbol %printf)
+> (myprintsymbol "in hex: %x\n" 32) // invokes printf
 in hex: 20
 >
 ```
