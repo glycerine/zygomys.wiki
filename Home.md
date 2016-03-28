@@ -29,68 +29,10 @@ The `=` sign represents assignment. To support Go-like multiple assignment, the 
 
 `a` will be 1, `b` will be "two", and `c` will be 3.
 
-Note that commas act like whitespace; use them for style or ease of reading. The following is equivalent to the above:
-
-```clojure
-(a, b, c = 1, "two", 3)
-```
-
- * dot-symbols
-
-Dot-symbols are one of the most innovative, modern features of zygomys. Dot-symbols avoid
-the need for macros in many cases, provide object-oriented style compact notation,
-and allow assignment with `=` to be expressed naturally.
-
-Dot-symbols are simply symbols that start with dot `.` For example, these are dot-symbols:
-~~~
-.hello
-.hugs
-.welcome.home
-~~~
-
-In contrast, regular symbols are not allowed to start with a dot.
-
-Regular symbols should avoid using any dots, so they can be referenced
-by their corresponding dot-symbols. (Dots are not illegal after the
-first position because file paths are occassionally useful as regular symbols.)
-
-What is special about dot-symbols is that they typically evaluate just to themselves. For
-example, at the repl, if we ask for the value of a dot symbol, we get back itself:
-
-~~~
-zygo> .a
-.a
-zygo> (defn f [d] d)
-zygo> (f .a)
-.a
-zygo> 
-~~~
-
-Notice how the dot-symbol `.a` passed through the function call completely unchanged.
-
-However things change when dot-symbols are called like a function.
-
-~~~
-zygo> (.a)  ;; refers now to the value of `a`, but it's not yet been defined
-error in __main:36: symbol `a` not found
-zygo> (.a = 10) ;; bind `a` to 10. Equivalent to (def a 10).
-10
-zygo> a
-10
-zygo> (.a)  ;; no 2nd argument, so just gets the value of `a`
-10
-zygo> 
-~~~
-
-As the example above shows, when dot-symbols are used as the function name (first-position)
-in a function call, then they evaluate to their underlying reference.
-
-As of 4.3.1, one may also use the single-argument `*` call, as in `(* dot.sym)`, to
-de-reference a dot-symbol and reveal it's binding.
 
  * Using dot-symbols for nested member selection
 
-Dot-symbols that have multiple dots act like path descriptors for referencing nested objects.
+Dot-symbols act like path descriptors for referencing nested objects.
 
 Like Go/C++/Java, dot-symbols let one easily pick out members of nested objects:
 
@@ -98,50 +40,14 @@ Like Go/C++/Java, dot-symbols let one easily pick out members of nested objects:
 zygo> ;; make an nested object
 zygo> (def sn (snoopy asst: (hornet forecast: (weather desc:"sunny"))))
  (snoopy asst: (hornet forecast: (weather desc:"sunny")))
-zygo> (.sn.asst)
+zygo> sn.asst
  (hornet forecast: (weather desc:"sunny"))
-zygo> (.sn.asst.forecast)
+zygo> sn.asst.forecast
  (weather desc:"sunny")
-zygo> (.sn.asst.forecast.desc)
-`sunny`
+zygo> sn.asst.forecast.desc
+"sunny"
 zygo> 
 
-~~~
-
-
- * Using dot-symbols for method calls
-
-A object-oriented-style call like `(.baby cry)` will call the method `cry` with the de-referenced
-value of baby as its first argument. This works for `(.nursery.baby cry arg1 arg2)` as well. Here we assume that `cry` is a function defined in zygomys. If it refers to a bulitin Go extension function, then the method will get the dot-symbol instead of the dereference. This allows builtin functions to easily act like macros when need be.
-
-Notice that `(.baby)` alone, without any arguments, is just the value of `baby`.
-
-~~~
-zygo> (def baby 12)
-12
-zygo> (.baby)
-12
-zygo> ;; but note it must refer to a function if given arguments
-zygo> (.baby "hi")
-error in __main:1: dot-symbol '.baby' was followed by non-function '"hi"'.
-zygo> 
-~~~
-
-Let's illustrate object-oriented style method invocation. Notice that currently
-methods can be associated with any type of object. This may evolve in the future. (We are considering adding an optional type discipline.)
-
-~~~
-zygo> (defn myMethod [self arg1] (concat "self:" (str self) " arg1:" (str arg1)))
-zygo> 
-zygo> (def obj "I-am-an-object")
-`I-am-an-object`
-zygo> 
-zygo> (obj myMethod "first-param")  ;; no dot-symbol, no call of myMethod
-error in __main:14: obj is not a function
-zygo> 
-zygo> (.obj myMethod "first-param")
-`self:"I-am-an-object" arg1:"first-param"`
-zygo> 
 ~~~
 
  * Minor syntax improvement: ^ replaces `
@@ -197,8 +103,8 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 > (def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
 > (assert (== (:friend acre100) "Eeyore"))
 >
-> ;; or using the new dot-symbol syntax:
-> (.acre100.friend)
+> ;; or using dot-symbol syntax
+> acre100.friend
 `Eeyore`
 > 
 ```
