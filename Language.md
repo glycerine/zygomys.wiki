@@ -615,8 +615,9 @@ zygo>
 ## Infix syntax
 
 Statements placed within the '{' and '}' curly braces are treated as infix,
-and parsed accordingly. For example, 'if' and 'else', comparisons and
-arithmetic work. However function calls always use prefix syntax.
+and parsed accordingly. For example, 'if' and 'else', comparisons, and
+arithmetic work as expected in infix mode. Function calls always use
+prefix syntax.
 
 ```clojure
 zygo> a = 10
