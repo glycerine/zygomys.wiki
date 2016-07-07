@@ -619,6 +619,8 @@ and parsed accordingly. For example, 'if' and 'else', comparisons and
 arithmetic work. However function calls always use prefix syntax.
 
 ```clojure
+zygo> a = 10
+10
 zygo> if a * 10 + 3 > 100 + 2 { (println "over the one-oh-two-mark") } else { (println "nope")}
 over the one-oh-two-mark
 zygo> if a * 10 + 3 > 100 + 5 { (println "over the one-oh-five-mark") } else { (println "nope")}
