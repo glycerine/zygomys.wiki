@@ -203,7 +203,7 @@ The quote symbol `%` indicates that the following expression should be
 interpreted literally. This is useful for declaring symbols and lists.
 Note that this is deliberately different from the tradition in Lisp of
 using the single quote `'`, since we prefer to be compatible with Go's
-syntax.
+syntax, which uses the single quote for rune literals.
 
 ```clojure
 %(1 2 3 4)
