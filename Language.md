@@ -474,7 +474,7 @@ Arrays are mutable in zygomys.
 The `list`, `cons`, `first`, and `rest` functions operate the same as in
 other LISP dialects. Note, however, that `first` and `rest` can also work on
 arrays. The `second` function on lists and arrays gets the second element;
-the is different from `rest` which returns a sequence after the `first`.
+this different from `rest` which returns a sequence after the `first`.
 
 The `flatten` function will convert a nested list of strings and symbols into a flattened array of strings.
 
