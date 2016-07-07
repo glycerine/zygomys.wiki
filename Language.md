@@ -28,7 +28,7 @@ asdfsd ; a symbol
 true ; the "true" boolean
 false ; the "false" boolean
 `a raw string literal` ; like Go raw strings
-hello:  ; the same symbol as 'hello. The colon quotes and ends the symbol.
+hello:  ; the same symbol as %hello. The colon quotes and ends the symbol.
 ```
 
 [Comments are Go style](https://golang.org/ref/spec#Comments), with `/* block comments */` and `//` for comment-until-end-of-line. The syntax for symbols is the [same as that for Go identifiers](https://golang.org/ref/spec#Identifiers). Symbols name program entities such as variables and types. Symbols are a sequence of one or more letters and digits. The first character in an identifier must be a letter.
@@ -165,7 +165,7 @@ by parentheses
 You can also just describe plain pairs (cons-cells in which the tail is not
 necessarily a list) using the \ character. The backslash \ replaces the dot
 of traditional lisp syntax, because dot is re-purposed
-for dot-symbol notation.
+for dot-symbol/element selection.
 
 ```clojure
 (a \ b)
@@ -184,8 +184,8 @@ Arrays correspond to Go slices and are delimited by square braces.
 zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses the (hash ) form.
 
 ```clojure
-(hash 'a 3
- 'b 2)
+(hash %a 3
+ %b 2)
 ```
 
 Using the `:` alternative quoting mechanism, the same map can be written more readably as
@@ -193,7 +193,7 @@ Using the `:` alternative quoting mechanism, the same map can be written more re
 ```clojure
 (hash a:3 b:2)
 ```
-The colon does not become a part of the symbols `a` and `b` in the above example. It simply acts like a quote `'` operation, but on the right-hand-side of the symbol.
+The colon does not become a part of the symbols `a` and `b` in the above example. It simply acts like a quote `%` operation, but on the right-hand-side of the symbol.
 
 The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, or symbols.
 
@@ -201,6 +201,9 @@ The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strin
 
 The quote symbol `%` indicates that the following expression should be
 interpreted literally. This is useful for declaring symbols and lists.
+Note that this is deliberately different from the tradition in Lisp of
+using the single quote `'`, since we prefer to be compatible with Go's
+syntax.
 
 ```clojure
 %(1 2 3 4)
@@ -261,7 +264,7 @@ They can also be called indirectly using apply.
 
 ```clojure
 (apply + [1 2 3]) ; returns 6
-(apply + '(1 2 3)) ; same as above
+(apply + %(1 2 3)) ; same as above
 ```
 
 This works exactly the same with anonymous functions
@@ -444,16 +447,16 @@ The `aget` function indexes into an array.
 `aget` accepts a 3rd default value in case the access is out of bounds
 
 ```clojure
-(assert (== 'outOfBoundsValue (aget [0 1 2] 99 'outOfBoundsValue)))
+(assert (== %outOfBoundsValue (aget [0 1 2] 99 %outOfBoundsValue)))
 ```
 
 The `:` macro can be used in place of `aget` for more compact notation
 
 ```clojure
-(assert (== '33 (:0 [33 44 55])))
-(assert (== '44 (:1 [33 44 55])))
-(assert (== '55 (:2 [33 44 55])))
-(assert (== 'outOfVoundsValue (:99 [33 44 55] 'outOfBoundsValue)))
+(assert (== %33 (:0 [33 44 55])))
+(assert (== %44 (:1 [33 44 55])))
+(assert (== %55 (:2 [33 44 55])))
+(assert (== %outOfVoundsValue (:99 [33 44 55] %outOfBoundsValue)))
 ```
 
 The `aset` function modifies the value in the array at the given index
@@ -485,28 +488,28 @@ characters of a string instead of elements of a list.
 The `hget` function retrieves a value from the hashmap by key.
 
 ```
-(def h (hash 'a 2 'b 3))
-(hget h 'a) ; => 2
+(def h (hash %a 2 %b 3))
+(hget h %a) ; => 2
 ```
 
 You can give the `hget` function a third argument, which is the default value that will be returned if the key is not found. If no default is given and the key is not found, a runtime error will occur.
 
 ```
-(hget (hash 'a 3) 'b 0) ; => 0
+(hget (hash %a 3) %b 0) ; => 0
 ```
 
 The `hset` function works similar to `aset` but using a key instead of an index.
 
 ```
-(def h (hash 'a 3))
-(hset h 'a 2) ; h is now (hash 'a 2)
+(def h (hash %a 3))
+(hset h %a 2) ; h is now (hash %a 2)
 ```
 
 The `hdel` function takes a hash and a key and deletes the given key from the hash.
 
 ```
-(def h (hash 'a 3 'b 2))
-(hdel h 'a) ; h is now (hash 'b 2)
+(def h (hash %a 3 %b 2))
+(hdel h %a) ; h is now (hash %b 2)
 ```
 
 ### Record definition
@@ -562,7 +565,7 @@ The `concat` function can concatenate two arrays, two strings, or two lists
 ```clojure
 (concat [0 1] [2 3]) ; => [0 1 2 3]
 (concat "ab" "cd") ; => "abcd"
-(concat '(1 2) '(3 4)) ; => (1 2 3 4)
+(concat %(1 2) %(3 4)) ; => (1 2 3 4)
 ```
 
 The `len` function returns the number of elements in an array, keys in a hash,
