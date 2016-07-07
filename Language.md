@@ -631,3 +631,49 @@ zygo>
 
 Notice this works because the repl is implicitly wrapped in an infix block. This allows
 the repl to work as a calculator easily.
+
+## Packages and imports
+
+Mirroring Go, you can partition code into packages. Packages use the same visibility rules as Go:
+lower-case identifiers are private, upper-case identifiers are publically accessible.
+
+```clojure
+zygo> stuff = (package stuff (def a "i am a private string") (def B "I am a Public string"))
+(package stuff  
+     elem 0 of :  global
+         (global scope - omitting content for brevity)
+     elem 1 of :  scope Name: 'stuff'
+         B -> "I am a Public string"
+         a -> "i am a private string"
+ )
+zygo> stuff.B
+"I am a Public string"
+zygo> stuff.b
+error in __main:3: Cannot access private member 'a' of package 'stuff'
+zygo>
+```
+
+Notice that the private (lower-case) variable was not available outside the package.
+
+If you store such package in a file, then -- just as in Go -- you can use the import statement
+to import the package from the path to the file.  Here we'll use the example package
+helloKit from the tests directory, giving it the alias `pk`.
+
+```clojure
+zygo> (sys `pwd`)
+"/Users/jaten/go/src/github.com/glycerine/zygomys"
+zygo> (import pk "tests/prepackage")
+(package helloKit  
+     elem 0 of :  global
+         (global scope - omitting content for brevity)
+     elem 1 of :  scope Name: 'helloKit'
+         Funky -> (defn Funky [a] (concat a " rov" Rov " chases " Kit))
+         Kit -> "cat"
+         Rov -> "erDog"
+         UsePriv -> (defn UsePriv [] (concat "my number is " (str privetLane)))
+         privetLane -> 42
+ )
+zygo> pk.Rov
+"erDog"
+zygo>
+```
