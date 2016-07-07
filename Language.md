@@ -276,8 +276,9 @@ This works exactly the same with anonymous functions
 
 ## Conditionals
 
-zygomys has only a single conditional statement, `cond`.
-The syntax is as follows.
+zygomys by default uses the universal conditional statement, `cond`.
+(If using the infix syntax, 'if' and 'else' are also now implemented.)
+The syntax of cond is as follows.
 
 ```clojure
 (cond
@@ -610,3 +611,17 @@ zygo> (:2 (nsplit (sys `ls -1`))) ;; pick array index 2 (0-based always)
 `Language.md`
 zygo>
 ~~~
+
+## Infix syntax
+
+Statements placed within the '{' and '}' curly braces are treated as infix,
+and parsed accordingly. For example, 'if' and 'else', comparisons and
+arithmetic work. However function calls always use prefix syntax.
+
+```clojure
+zygo> if a * 10 + 3 > 100 + 2 { (println "over the one-oh-two-mark") } else { (println "nope")}
+over the one-oh-two-mark
+zygo> if a * 10 + 3 > 100 + 5 { (println "over the one-oh-five-mark") } else { (println "nope")}
+nope
+zygo>
+```
