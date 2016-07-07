@@ -625,3 +625,6 @@ zygo> if a * 10 + 3 > 100 + 5 { (println "over the one-oh-five-mark") } else { (
 nope
 zygo>
 ```
+
+Notice this works because the repl is implicitly wrapped in an infix block. This allows
+the repl to work as a calculator easily.
