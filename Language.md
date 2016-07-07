@@ -594,19 +594,10 @@ The `sys` macro calls the `system` function; this issues a shell command and ret
 zygo> (sys pwd)
 `/Users/jaten/go/src/github.com/glycerine/zygomys.wiki`
 zygo> 
-zygo> (sys ls -al)
-`total 80
-drwxr-xr-x   6 jaten  staff    204 Jan 23 10:40 .
-drwxrwxr-x  80 jaten  staff   2720 Jan 21 00:16 ..
-drwxr-xr-x  17 jaten  staff    578 Jan 23 10:35 .git
--rw-r--r--   1 jaten  staff   8588 Jan 16 04:21 Go API.md
--rw-r--r--   1 jaten  staff   6710 Jan 23 10:28 Home.md
--rw-r--r--   1 jaten  staff  17103 Jan 23 10:40 Language.md`
-zygo>
-zygo> (sys ls -1)  ;; not all symbols come through cleanly
+zygo> (sys ls -1)  ;; not all symbols come through the macro cleanly
 error in system:-1: Error calling 'system': flatten on '[]zygo.Sexp{zygo.SexpPair{Head:zygo.SexpSymbol{name:"ls", number:157, isDot:false, ztype:""}, Tail:zygo.SexpPair{Head:-1, Tail:0}}}' failed with error 'arguments to system must be strings; instead we have zygo.SexpInt / val = '-1''
 in __main:2
-zygo> (sys `ls -1`) ;; pass a string to avoid the -1 parsing as a number token
+zygo> (sys `ls -1`) ;; so, simply: pass a string to avoid the -1 parsing as a number token
 `Go API.md
 Home.md
 Language.md`
@@ -619,4 +610,3 @@ zygo> (:2 (nsplit (sys `ls -1`))) ;; pick array index 2 (0-based always)
 `Language.md`
 zygo>
 ~~~
-
