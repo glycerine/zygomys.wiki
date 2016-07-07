@@ -655,7 +655,7 @@ zygo>
 
 Notice that the private (lower-case) variable was not available outside the package.
 
-If you store such package in a file, then -- just as in Go -- you can use the import statement
+If you store a package in a file, then -- just as in Go -- you can use the import statement
 to import the package from the path to the file.  Here we'll use the example package
 helloKit from the tests directory, giving it the alias `pk`.
 
