@@ -1,5 +1,7 @@
-zygomys is a dialect of LISP. It is designed as an embedded extension language
-for Go. It is implemented in pure Go as a bytecode interpreter. As a result, the
+zygomys is a dialect of LISP, but one that contains significant built-in
+infix syntax support, making it exceptionally easy to read. It is
+designed as an embedded extension language for Go. It is implemented
+in pure Go as a bytecode interpreter. As a result, the
 interpreter can be compiled or cross-compiled for any platform Go runs on.
 
  * [The Language](Language)
