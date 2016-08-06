@@ -638,19 +638,19 @@ Mirroring Go, you can partition code into packages. Packages use the same visibi
 lower-case identifiers are private, upper-case identifiers are publically accessible.
 
 ```clojure
-zygo> stuff = (package stuff (def a "i am a private string") (def B "I am a Public string"))
+zygo>  stuff = (package stuff (def b "i am a private string") (def B "I am a Public string"))
 (package stuff  
      elem 0 of :  global
          (global scope - omitting content for brevity)
      elem 1 of :  scope Name: 'stuff'
          B -> "I am a Public string"
-         a -> "i am a private string"
+         b -> "i am a private string"
  )
 zygo> stuff.B
 "I am a Public string"
 zygo> stuff.b
-error in __main:3: Cannot access private member 'a' of package 'stuff'
-zygo>
+error in __main:9: Cannot access private member 'b' of package 'stuff'
+zygo> 
 ```
 
 Notice that the private (lower-case) variable was not available outside the package.
