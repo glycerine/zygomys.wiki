@@ -677,3 +677,17 @@ zygo> pk.Rov
 "erDog"
 zygo>
 ```
+
+## map function
+
+The `map` function takes a function as the first argument. It applies that function to the second argument, which can be either a list or an array.
+
+```clojure
+zygo> (map (fn [x] (** x 3)) %(1 2 3 4 5))
+(1 8 27 64 125)
+zygo> (map (fn [x] (** x 3)) [1 2 3 4 5])
+[1 8 27 64 125]
+zygo> (map (fn [x] (+ x 1)) [1 2 3 4 5])
+[2 3 4 5 6]
+zygo> 
+```
