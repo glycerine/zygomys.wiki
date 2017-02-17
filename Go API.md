@@ -97,17 +97,17 @@ The `SexpHash` type is a Go map, but it would be to difficult to actually access
 
 ```go
 var hash SexpHash
-err := HashSet(hash, SexpStr("foo"), SexpInt(3))
-expr, err := HashGet(hash, SexpStr("foo"))
-expr, err := HashGetDefault(hash, SexpStr("bar"), SexpInt(0))
-err := HashDel(hash, SexpStr("foo"))
+err := HashSet(&SexpStr{S: "hello"}, &SexpStr{S: "world"})
+expr, err := HashGet(hash, &SexpStr{S:"hello"})
+expr, err := HashGetDefault(hash, &SexpStr{S:"bar"}, &SexpInt{})
+err := HashDel(hash, &SexpStr{S:"foo"})
 ``` 
 
 The `SexpFunction` type is an opaque struct. The one thing you can do with
 it in Go is apply it to some other expressions.
 
 ```go
-expr, err := zygo.Apply(fun, []Sexp{SexpInt(1)})
+expr, err := zygo.Apply(fun, []*Sexp{&SexpInt{Val:1}})
 // equivalent to (apply fun [1]) in lisp
 ```
 
