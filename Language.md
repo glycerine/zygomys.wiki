@@ -145,11 +145,11 @@ each key in turn, and `v` gets each value from hash `h`. You can use
 > s
 " a-maps->44 b-maps->55 c-maps->77 d-maps->99"
 >
-> ;; 
+> // 
 > (def sum 0) (range i value [10 50 40] (+= sum value)); range over array demo
 > sum
 100
-> ;; i took on 0, 1, 2 in the above, although it wasn't used in this example.
+> // i took on 0, 1, 2 in the above, although it wasn't used in this example.
 ```
 
 ### Lists
@@ -595,19 +595,19 @@ The `sys` macro calls the `system` function; this issues a shell command and ret
 zygo> (sys pwd)
 `/Users/jaten/go/src/github.com/glycerine/zygomys.wiki`
 zygo> 
-zygo> (sys ls -1)  ;; not all symbols come through the macro cleanly
+zygo> (sys ls -1)  // not all symbols come through the macro cleanly
 error in system:-1: Error calling 'system': flatten on '[]zygo.Sexp{zygo.SexpPair{Head:zygo.SexpSymbol{name:"ls", number:157, isDot:false, ztype:""}, Tail:zygo.SexpPair{Head:-1, Tail:0}}}' failed with error 'arguments to system must be strings; instead we have zygo.SexpInt / val = '-1''
 in __main:2
-zygo> (sys `ls -1`) ;; so, simply: pass a string to avoid the -1 parsing as a number token
+zygo> (sys `ls -1`) // so, simply: pass a string to avoid the -1 parsing as a number token
 `Go API.md
 Home.md
 Language.md`
 zygo> 
-zygo> ;; illustrate extracting a string from system output
+zygo> // illustrate extracting a string from system output
 zygo>
-zygo> (nsplit (sys `ls -1`))  ;; split on newlines into an array
+zygo> (nsplit (sys `ls -1`))  // split on newlines into an array
 ["Go API.md" "Home.md" "Language.md"]
-zygo> (:2 (nsplit (sys `ls -1`))) ;; pick array index 2 (0-based always)
+zygo> (:2 (nsplit (sys `ls -1`))) // pick array index 2 (0-based always)
 `Language.md`
 zygo>
 ~~~

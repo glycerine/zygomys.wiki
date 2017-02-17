@@ -39,7 +39,7 @@ Dot-symbols act like path descriptors for referencing nested objects.
 Like Go/C++/Java, dot-symbols let one easily pick out members of nested objects:
 
 ~~~
-zygo> ;; make an nested object
+zygo> // make an nested object
 zygo> (def sn (snoopy asst: (hornet forecast: (weather desc:"sunny"))))
  (snoopy asst: (hornet forecast: (weather desc:"sunny")))
 zygo> sn.asst
@@ -105,7 +105,7 @@ Instead of writing `(hget acre100 :friend)`, instead there is the briefer `(:fri
 > (def acre100 (wood tractor:"Bessie" combine:"Steve" friend:"Eeyore"))
 > (assert (== (:friend acre100) "Eeyore"))
 >
-> ;; or using dot-symbol syntax
+> // or using dot-symbol syntax
 > acre100.friend
 `Eeyore`
 > 
