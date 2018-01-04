@@ -1,10 +1,10 @@
 ## Running zygomys in Go
 
-An instance of the zygomys interpreter is represented by a `Glisp` struct.
-You can create one using the `NewGlisp` function.
+An instance of the zygomys interpreter is represented by a `Zlisp` struct.
+You can create one using the `NewZlisp` function.
 
 ```go
-env := zygo.NewGlisp()
+env := zygo.NewZlisp()
 ```
 
 To add code to the environment, you will need to call any of the three
@@ -58,7 +58,7 @@ The four which are special are `SexpSymbol`, `SexpPair`, `SexpHash`, and `SexpFu
 
 A zygomys symbol contains a name and a number. Two symbols created with the same
 name in the same environment are guaranteed to have the same number.
-In Go, symbols must be created using the `MakeSymbol` method of the `Glisp` struct.
+In Go, symbols must be created using the `MakeSymbol` method of the `Zlisp` struct.
 
 ```go
 sym1 := env.MakeSymbol("foo")
@@ -123,7 +123,7 @@ You can write functions in Go to be called by LISP code. Your function must
 have a signature like the following.
 
 ```go
-func Function(env *zygo.Glisp, name string, args []zygo.Sexp) (zygo.Sexp, error) {
+func Function(env *zygo.Zlisp, name string, args []zygo.Sexp) (zygo.Sexp, error) {
     // ...
 }
 ```
@@ -170,7 +170,7 @@ The `(togo)` function, internally implemented in the `SexpToGoStructs()` functio
 
 ~~~
 GostructRegistry["event-demo"] = RegistryEntry{
-     Factory: func(env *Glisp) interface{} {
+     Factory: func(env *Zlisp) interface{} {
 	return &Event{}
 }}
 ~~~
@@ -185,7 +185,7 @@ The Factory function will return a pointer to a new instance of your Go struct. 
 
  * The usual user-defined-extension function signature applies, for all user defined lisp functions:
 ~~~
-func YourNewFunction(env *Glisp, name string, args []Sexp) (Sexp, error) {}
+func YourNewFunction(env *Zlisp, name string, args []Sexp) (Sexp, error) {}
 ~~~
  * Lastly, add your user-defined-function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/repl/functions.go#L823).
  * profit

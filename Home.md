@@ -17,7 +17,7 @@ can sandbox it.
 
 Start the repl with `zygo -sandbox`. (See also the `-quiet` flag).
 
-When embedding use the `NewGlispSandbox()` method in place of `NewGlisp()`.
+When embedding use the `NewZlispSandbox()` method in place of `NewZlisp()`.
 
 ### Differences from traditional LISP syntax
 
