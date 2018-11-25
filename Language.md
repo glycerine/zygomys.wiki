@@ -553,20 +553,24 @@ a character onto the end of a string.
 ```clojure
 (append [0 1] 2) ; => [0 1 2]
 (append "ab" 'c') ; => "abc"
+(append [0 1] [2 3]) ; => [0 1 [2 3]]
 ```
 
-The `appendslice` will join to slices together without creating nesting.
+The `appendslice` will join two arrays together without creating an
+array within an array, much like calling Go's append(a, b...).
+
 
 ```clojure
 (appendslice [0 1] [2 3]) ; => [0 1 2 3]
 ```
 
-The `concat` function can concatenate two arrays, two strings, or two lists
+The `concat` function overlaps with `append` and `appendslice`. It will concatenate
+any number of arrays, strings, or lists.
 
 ```clojure
-(concat [0 1] [2 3]) ; => [0 1 2 3]
-(concat "ab" "cd") ; => "abcd"
-(concat %(1 2) %(3 4)) ; => (1 2 3 4)
+(concat [0 1] [2 3] [4 5]) ; => [0 1 2 3 4 5]
+(concat "ab" "cd" "ef") ; => "abcdef"
+(concat %(1 2) %(3 4) %(5 6)) ; => (1 2 3 4 5 6)
 ```
 
 The `len` function returns the number of elements in an array, keys in a hash,
