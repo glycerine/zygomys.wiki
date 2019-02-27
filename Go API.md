@@ -166,7 +166,7 @@ the builtin functions will be able to deal with user-created types.
 
 The `(togo)` function, internally implemented in the `SexpToGoStructs()` function, uses reflection to automagically instantiate a tree of Go structs that matches your s-expressions. Steps to use this:
 
- * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/repl/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with your type's lisp name (typically the same as its json tag name.)
+ * Register an `RegistryEntry` struct in the init() function of [repl/gotypereg.go](https://github.com/glycerine/zygomys/blob/master/zygo/gotypereg.go). The `MakeGoStructFunc` function should follow the examples `event-demo`, `person-demo`, `snoopy`, etc. Your function will look like this, and need ony return a pointer to a struct of your type. i.e. Copy this example and replace `Event` with your public struct type, and replace `"event-demo"` with your type's lisp name (typically the same as its json tag name.)
 
 ~~~
 GostructRegistry["event-demo"] = RegistryEntry{
@@ -175,7 +175,7 @@ GostructRegistry["event-demo"] = RegistryEntry{
 }}
 ~~~
 
-The Factory function will return a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the [zygomys/repl/demo_go_structs.go code](https://github.com/glycerine/zygomys/blob/master/repl/demo_go_structs.go) for a few pre-defined structures that are used in the test code and serve as howto examples.
+The Factory function will return a pointer to a new instance of your Go struct. Pick a lowercase string to be the glisp shortcut, and use the `json:"field"` tags on the struct to declare what the s-expression record keys will be called. For example, lets call our struct Snoopy. See the [zygomys/repl/demo_go_structs.go code](https://github.com/glycerine/zygomys/blob/master/zygo/demo_go_structs.go) for a few pre-defined structures that are used in the test code and serve as howto examples.
 
  * Next recompile zygo (type `make` from the zygomys directory) and in your scripts/at the `zygo` prompt, issue the `(defmap snoopy)` command to create a new record type (replace `snoopy` with your structs lisp name). Multiple types can be inter-related, and be referred to by interfaces, and zygomys will still create the Go shadow tree for you.
 
@@ -187,5 +187,5 @@ The Factory function will return a pointer to a new instance of your Go struct. 
 ~~~
 func YourNewFunction(env *Zlisp, name string, args []Sexp) (Sexp, error) {}
 ~~~
- * Lastly, add your user-defined-function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/repl/functions.go#L823).
+ * Lastly, add your user-defined-function's name and implementation to `BuiltinFunctions` in [repl/functions.go](https://github.com/glycerine/zygomys/blob/master/zygo/functions.go#L823).
  * profit
