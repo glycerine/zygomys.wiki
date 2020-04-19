@@ -426,6 +426,7 @@ The following builtin functions are provided by the language runtime.
  * `owritef` same as `writef` but will clobber any existing path
  * `system` shell out and return the combined output as a string
  * `flatten` turn nested lists of strings into one flat array
+ * `defined?` checks if the symbol is in scope in the current environment
 
 ### Array Functions
 
