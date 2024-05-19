@@ -197,6 +197,13 @@ The colon does not become a part of the symbols `a` and `b` in the above example
 
 The hash above maps `a` to 3 and `b` to 2. Hash keys can only be integers, strings, chars, or symbols.
 
+The "anonymous hash shortcut" syntax, `%{ }`, is available too. This is meant to resemble JSON, Javascript Object Notation,
+which uses {} for anonymous hash maps, also called objects in Javascript. 
+
+```clojure
+%{ a:3 b:2 } // equivalent to (hash a:3 b:2)
+```
+
 ### Quoting
 
 The quote symbol `%` indicates that the following expression should be
