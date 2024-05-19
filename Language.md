@@ -204,6 +204,10 @@ which uses {} for anonymous hash maps, also called objects in Javascript.
 %{ a:3 b:2 } // equivalent to (hash a:3 b:2)
 ```
 
+Note that the contents of `%{ ... }` are not actually quoted (see Quoting below), 
+but rather are actually evaluated as (hash ...), so any embeded function calls will happen as expected
+during evaluation.
+
 ### Quoting
 
 The quote symbol `%` indicates that the following expression should be
