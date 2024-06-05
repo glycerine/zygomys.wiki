@@ -416,6 +416,7 @@ The following builtin functions are provided by the language runtime.
  * `printf`
  * `str` stringifies its argument
  * `json` / `unjson` for JSON encoding/decoding of records
+ * `json2` for simpler string JSON encoding of anonymous hashes; includes no meta-data like (json) provides.
 
 ### symbol functions
 
