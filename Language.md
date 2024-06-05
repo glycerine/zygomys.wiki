@@ -39,14 +39,14 @@ use the h["element"] syntax instead of h.element:
 
 ```clojure
 > j=(source "tests/sample.json")
-j=(source "tests/sample.json")
+
 {"glossary":{"title":"example glossary" "GlossDiv":{"title":"S" "GlossList":{"GlossEntry":{"ID":"SGML" "SortAs":"SGML" "GlossTerm":"Standard Generalized Markup Language" "Acronym":"SGML" "Abbrev":"ISO 8879:1986" "GlossDef":{"para":"A meta-markup language, used to create markup languages such as DocBook." "GlossSeeAlso":["GML" "XML"]} "GlossSee":"markup"}}}}}
 
 zyg> j.glossary   // querying for the symbol %glossary won't find it.
 error in __main:3: hash has no field 'glossary' [err 1]
 
 zygo> j["glossary"] // the string is the key in traditional JSON.
-j["glossary"]
+
 {"title":"example glossary" "GlossDiv":{"title":"S" "GlossList":{"GlossEntry":{"ID":"SGML" "SortAs":"SGML" "GlossTerm":"Standard Generalized Markup Language" "Acronym":"SGML" "Abbrev":"ISO 8879:1986" "GlossDef":{"para":"A meta-markup language, used to create markup languages such as DocBook." "GlossSeeAlso":["GML" "XML"]} "GlossSee":"markup"}}}}
 zygo> 
 
