@@ -87,6 +87,10 @@ zygo> j
 zygo> 
 ```
 
+Zygo was already a great configuration language, as it allows comments and supports
+NaN, +Inf, -Inf in numbers. With these changes to be visually similar to JSON,
+zygo syntax provides a great (and familiar looking) configuration file experience.
+
 
 ### Atoms
 
