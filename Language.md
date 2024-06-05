@@ -27,8 +27,11 @@ meta-data that is not in the original JSON source.
 ```clojure
 > (def h (hash a:3 b:["pretty" "nice"]))
 {a:3 b:["pretty" "nice"]}
-> (json2 h)
-"{a:3, b:[\"pretty\", \"nice\"]}"
+
+zygo> (println (json2 h))
+
+{"a":3, "b":["pretty", "nice"]}
+
 ```
 
 With these changes, one can now (source "tests/sample.json") and have
