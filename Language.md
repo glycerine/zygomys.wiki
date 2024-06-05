@@ -2,7 +2,7 @@
 
 ### New anonymous hash map syntax: {}
 
-As of v8.0.0, the curly braces can be used to create (anonymous) hashmaps, as in Javascript/JSON syntax.
+As of v8.0.0, the curly braces can be used to create (anonymous) hashmaps, as in JSON.
 
 New syntax uses curly braces:
 
@@ -34,7 +34,9 @@ meta-data that is not in the original JSON source.
 With these changes, one can now (source "tests/sample.json") and have
 the JSON file read into zygo hash maps. Note that the default keys
 in zygo are symbols. The default keys in JSON are strings, and we 
-will not convert them to symbols. Hence access to members must
+will not convert them to symbols so that printing them out
+again via (json2) will keep the keys as strings, and thus remain
+parsable JSON. Hence access to members must
 use the h["element"] syntax instead of h.element:
 
 ```clojure
@@ -48,8 +50,12 @@ error in __main:3: hash has no field 'glossary' [err 1]
 zygo> j["glossary"] // the string is the key in traditional JSON.
 
 {"title":"example glossary" "GlossDiv":{"title":"S" "GlossList":{"GlossEntry":{"ID":"SGML" "SortAs":"SGML" "GlossTerm":"Standard Generalized Markup Language" "Acronym":"SGML" "Abbrev":"ISO 8879:1986" "GlossDef":{"para":"A meta-markup language, used to create markup languages such as DocBook." "GlossSeeAlso":["GML" "XML"]} "GlossSee":"markup"}}}}
-zygo> 
 
+zygo> j["glossary"]["title"]
+
+"example glossary"
+
+zygo> 
 ```
 
 
