@@ -1,5 +1,58 @@
 ## Reader Syntax
 
+### New anonymous hash map syntax: {}
+
+As of v8.0.0, the curly braces can be used to create (anonymous) hashmaps, as in Javascript/JSON syntax.
+
+New syntax uses curly braces:
+
+```clojure
+> (def h {a:3 b:5 })
+{a:3 b:5}
+> 
+```
+
+The old style syntax for anonymous hash maps still works; the two are equivalent:
+
+```clojure
+> (def h (hash a:3 b:5))
+{a:3 b:5}
+> 
+```
+
+The json2 function is new too. It prints hashes as JSON objects (commas inserted).
+The original json function returns raw bytes instead of string, and includes some
+meta-data that is not in the original JSON source.
+
+```clojure
+> (def h (hash a:3 b:["pretty" "nice"]))
+{a:3 b:["pretty" "nice"]}
+> (json2 h)
+"{a:3, b:[\"pretty\", \"nice\"]}"
+```
+
+With these changes, one can now (source "tests/sample.json") and have
+the JSON file read into zygo hash maps. Note that the default keys
+in zygo are symbols. The default keys in JSON are strings, and we 
+will not convert them to symbols. Hence access to members must
+use the h["element"] syntax instead of h.element:
+
+```clojure
+> j=(source "tests/sample.json")
+j=(source "tests/sample.json")
+{"glossary":{"title":"example glossary" "GlossDiv":{"title":"S" "GlossList":{"GlossEntry":{"ID":"SGML" "SortAs":"SGML" "GlossTerm":"Standard Generalized Markup Language" "Acronym":"SGML" "Abbrev":"ISO 8879:1986" "GlossDef":{"para":"A meta-markup language, used to create markup languages such as DocBook." "GlossSeeAlso":["GML" "XML"]} "GlossSee":"markup"}}}}}
+
+zyg> j.glossary   // querying for the symbol %glossary won't find it.
+error in __main:3: hash has no field 'glossary' [err 1]
+
+zygo> j["glossary"] // the string is the key in traditional JSON.
+j["glossary"]
+{"title":"example glossary" "GlossDiv":{"title":"S" "GlossList":{"GlossEntry":{"ID":"SGML" "SortAs":"SGML" "GlossTerm":"Standard Generalized Markup Language" "Acronym":"SGML" "Abbrev":"ISO 8879:1986" "GlossDef":{"para":"A meta-markup language, used to create markup languages such as DocBook." "GlossSeeAlso":["GML" "XML"]} "GlossSee":"markup"}}}}
+zygo> 
+
+```
+
+
 ### Atoms
 
 zygomys has seven types of Atoms: ints (which are int64 in Go), floats
