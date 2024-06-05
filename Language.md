@@ -34,7 +34,7 @@ meta-data that is not in the original JSON source.
 With these changes, one can now (source "tests/sample.json") and have
 the JSON file read into zygo hash maps. Note that the default keys
 in zygo are symbols. The default keys in JSON are strings, and we 
-will not convert them to symbols so that printing them out
+do not (at the moment) convert them to symbols -- principally so that printing them out
 again via (json2) will keep the keys as strings, and thus remain
 parsable JSON. Hence access to members must
 use the h["element"] syntax instead of h.element:
