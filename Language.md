@@ -156,7 +156,7 @@ will fetch the first (because it was given the `0` argument) key and value from 
 To support Go-like multiple assignment, the `=` assignment operator now supports multiple values on either side of the `=` sign:
 
 ```clojure
-(a, b, c = true, false, true)
+{a, b, c = true, false, true}
 ```
 
 ### For loops
