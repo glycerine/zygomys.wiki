@@ -157,7 +157,11 @@ To support Go-like multiple assignment, the `=` assignment operator now supports
 
 ```clojure
 (a b c = true false true)
+
+// infix version:
+{a, b, c = true, false, true}
 ```
+
 
 ### For loops
 
