@@ -278,6 +278,16 @@ Arrays correspond to Go slices and are delimited by square braces.
 [1 2 3 4]
 ```
 
+The infix syntax supports array slicing as in Go.
+
+```
+zygo> a = [0 1 2 3 4]
+zygo> a[2:]
+[2 3 4]
+zygo> a[:2]
+[0 1]
+```
+
 ### Hashes
 
 zygomys has mutable hashmaps which use Go maps internally. The literal syntax uses the (hash ) form.
@@ -421,8 +431,9 @@ The following builtin functions are provided by the language runtime.
 
 ### Loops
 
- * `for` loop; as in C
- * `range` loops over hashes; as in Go.
+ * `for` loops; as in Go. Both (for) and infix for syntax are available.
+ * infix syntax: `for k := range` loops over hashes or arrays; as in Go.
+ * infix syntx: `for k, v := range` loops over hashes or arrays; as in Go.
 
 ### Macros
 
