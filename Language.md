@@ -810,3 +810,25 @@ zygo> (map (fn [x] (+ x 1)) [1 2 3 4 5])
 [2 3 4 5 6]
 zygo> 
 ```
+
+## lazy arguments
+
+Mirroring the R languages's ability to take arguments lazily and
+thereby name things after the users variable names,
+an eager function argument `x` can be marked `#x` to
+denote that it should be passed in lazily. The
+function body can use R-like `substitute` and
+`force` calls to extract the AST and evaluted value
+respectively.
+
+~~~
+(defn lazy [#x]
+  (printf "the name of your actual argument was: '%v', and its value: %v\n" (str (substitute #x)) (force #x)))
+
+(def who 7)
+(lazy who)
+~~~
+will print
+~~~
+the name of your actual argument was: 'who', and its value: 7
+~~~
